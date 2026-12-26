@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Samuel Adjetey Mensah — VIRA",
-  description: "Engineer · Educator · Innovator",
+  title: "VIRA — Samuel Adjetey Mensah",
+  description: "Your identity. Beyond a résumé.",
 };
 
 export default function RootLayout({ children }) {
