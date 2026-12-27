@@ -58,7 +58,15 @@ export default function LoginPage() {
   async function handleEnrollMfa() {
     const supabase = getSupabase();
     setStatus("Generating TOTP MFA QR...");
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "VIRA Founder TOTP" });
+    const { data: existing } = await supabase.auth.mfa.listFactors();
+    const unverified = existing?.totp?.filter((f) => f.status !== "verified") || [];
+    for (const f of unverified) {
+      await supabase.auth.mfa.unenroll({ factorId: f.id });
+    }
+    const { data, error } = await supabase.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName: "VIRA Founder TOTP",
+    });
     if (error) {
       setStatus(error.message);
       return;
