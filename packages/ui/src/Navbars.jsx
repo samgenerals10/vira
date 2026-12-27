@@ -5,6 +5,75 @@ import { ThemeToggle } from "./ThemeToggle";
 import { VIRA_THEMES } from "@vira/core";
 
 /**
+ * Unified clickable surface switcher (Portfolio · Studio · ERP · Account)
+ * so users never have to memorize URLs.
+ */
+export function SurfaceSwitcherBar({ current = "portfolio", theme = "night", onToggleTheme }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+  const surfaces = [
+    { id: "portfolio", label: "Portfolio", href: "/" },
+    { id: "studio", label: "Studio", href: "/studio" },
+    { id: "erp", label: "ERP", href: "/erp" },
+    { id: "login", label: "Account", href: "/login" },
+  ];
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "10px 18px",
+        background: t.surface,
+        borderBottom: `1px solid ${t.border}`,
+        gap: 10,
+        flexWrap: "wrap",
+      }}
+    >
+      <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+        <ViraMark size={22} theme={theme} />
+        <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.08em", fontSize: "0.88rem" }}>VIRA</span>
+      </a>
+
+      <nav
+        aria-label="Unified Surface Switcher"
+        style={{
+          display: "inline-flex",
+          padding: 3,
+          borderRadius: 999,
+          background: t.bg,
+          border: `1px solid ${t.border}`,
+          gap: 3,
+        }}
+      >
+        {surfaces.map((s) => {
+          const active = current === s.id;
+          return (
+            <a
+              key={s.id}
+              href={s.href}
+              style={{
+                padding: "6px 14px",
+                borderRadius: 999,
+                background: active ? t.gold : "transparent",
+                color: active ? "#0A0A0A" : t.muted,
+                fontWeight: active ? 700 : 600,
+                fontSize: "0.8rem",
+                textDecoration: "none",
+              }}
+            >
+              {s.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+    </div>
+  );
+}
+
+/**
  * Mobile Top Header (390px+) + Day/Night Toggle.
  */
 export function MobileTopHeader({ ownerName = "Samuel A. Mensah", theme = "night", onToggleTheme }) {

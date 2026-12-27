@@ -1,9 +1,10 @@
 export { ViraMark } from "./ViraMark";
 export { ThemeToggle } from "./ThemeToggle";
 export { ViraButton } from "./Buttons";
-export { MobileTopHeader, SculptedBottomNav, ViraNavbar } from "./Navbars";
+export { SurfaceSwitcherBar, MobileTopHeader, SculptedBottomNav, ViraNavbar } from "./Navbars";
 export { EditorialBanner, ProjectCarousel, PostFeed } from "./Sections";
 export { ViraLoader } from "./Loaders";
+export { CataloguePreviewCard } from "./CataloguePreviewCard";
 
 export const COMPONENT_CATALOGUE_SEED = [
   { component_key: "nav-notched-folder", family: "navbar", variant_key: "nav-notched-folder", semver: "1.0.0", status: "Active" },

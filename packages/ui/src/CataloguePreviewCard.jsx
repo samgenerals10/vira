@@ -1,0 +1,177 @@
+"use client";
+
+import { VIRA_THEMES } from "@vira/core";
+import { ViraMark } from "./ViraMark";
+import { ViraButton } from "./Buttons";
+import { ViraLoader } from "./Loaders";
+
+/**
+ * Renders a live miniature visual preview of any registered VIRA component
+ * inside the /erp Visual Design Catalogue (replacing plain text tables).
+ */
+export function CataloguePreviewCard({ item, theme = "night", onToggleStatus }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+  const k = item.component_key;
+
+  function renderMiniature() {
+    if (k === "nav-notched-folder") {
+      return (
+        <div style={{ width: "100%", borderRadius: 10, overflow: "hidden", border: `1px solid ${t.border}` }}>
+          <div style={{ background: t.gold, padding: "8px 10px 0", display: "flex", gap: 6, alignItems: "flex-end" }}>
+            <div style={{ padding: "5px 12px", background: t.bg, color: t.text, borderTopLeftRadius: 8, borderTopRightRadius: 8, fontSize: 11, fontWeight: 700 }}>
+              Work
+            </div>
+            <div style={{ padding: "5px 8px", color: "#0A0A0A", fontSize: 11, fontWeight: 600 }}>Labs</div>
+            <div style={{ padding: "5px 8px", color: "#0A0A0A", fontSize: 11, fontWeight: 600 }}>Spine</div>
+          </div>
+          <div style={{ background: t.bg, padding: 10, fontSize: 10, color: t.muted }}>Active tab merges into page</div>
+        </div>
+      );
+    }
+    if (k === "nav-liquid-glass") {
+      return (
+        <div style={{ width: "92%", padding: "8px 14px", borderRadius: 999, border: `1px solid ${t.gold}`, background: t.bg, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <ViraMark size={16} theme={theme} />
+          <span style={{ fontSize: 10, color: t.gold, fontWeight: 700 }}>● Overview · Work</span>
+          <span style={{ fontSize: 10, background: t.gold, color: "#0A0A0A", padding: "3px 8px", borderRadius: 999, fontWeight: 700 }}>Hire</span>
+        </div>
+      );
+    }
+    if (k === "nav-pill-in-pill") {
+      return (
+        <div style={{ display: "inline-flex", padding: 3, borderRadius: 999, background: t.bg, border: `1px solid ${t.border}`, gap: 4 }}>
+          <span style={{ padding: "4px 10px", borderRadius: 999, background: t.gold, color: "#0A0A0A", fontSize: 10, fontWeight: 700 }}>Home</span>
+          <span style={{ padding: "4px 10px", fontSize: 10, color: t.muted }}>Projects</span>
+          <span style={{ padding: "4px 10px", fontSize: 10, color: t.muted }}>Feed</span>
+        </div>
+      );
+    }
+    if (k === "nav-sculpted-bottom-orb") {
+      return (
+        <div style={{ width: "86%", height: 38, borderRadius: 20, background: t.bg, border: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "space-around", position: "relative" }}>
+          <span style={{ fontSize: 10, color: t.gold, fontWeight: 700 }}>Home</span>
+          <span style={{ width: 28, height: 28, borderRadius: "50%", background: t.gold, color: "#0A0A0A", display: "grid", placeItems: "center", fontWeight: 800, marginTop: -12 }}>+</span>
+          <span style={{ fontSize: 10, color: t.muted }}>Menu</span>
+        </div>
+      );
+    }
+    if (item.family === "loader") {
+      return <ViraLoader variant={k} theme={theme} />;
+    }
+    if (item.family === "button") {
+      return <ViraButton variant={k} theme={theme}>Action CTA →</ViraButton>;
+    }
+    if (k === "section-editorial-banner") {
+      return (
+        <div style={{ width: "100%", padding: 12, borderRadius: 12, background: t.bg, border: `1px solid ${t.border}`, borderTop: `3px solid ${t.gold}` }}>
+          <div style={{ fontSize: 9, color: t.gold, fontWeight: 700 }}>ENGINEER · EDUCATOR</div>
+          <div style={{ fontSize: 13, color: t.text, fontWeight: 700, marginTop: 2 }}>Samuel A. Mensah</div>
+        </div>
+      );
+    }
+    if (k === "section-project-carousel") {
+      return (
+        <div style={{ display: "flex", gap: 8, width: "100%" }}>
+          <div style={{ flex: 1, padding: 10, borderRadius: 10, background: t.bg, border: `1px solid ${t.gold}`, fontSize: 10, color: t.text }}>KenteMesh</div>
+          <div style={{ flex: 1, padding: 10, borderRadius: 10, background: t.bg, border: `1px solid ${t.border}`, fontSize: 10, color: t.muted }}>Guild Labs</div>
+        </div>
+      );
+    }
+    return (
+      <div style={{ width: "100%", padding: 10, borderRadius: 10, background: t.bg, border: `1px solid ${t.border}`, borderLeft: `3px solid ${t.gold}` }}>
+        <div style={{ fontSize: 9, color: t.gold, fontWeight: 700 }}>LIVE DISPATCH</div>
+        <div style={{ fontSize: 11, color: t.text, fontWeight: 600 }}>Newly published project update</div>
+      </div>
+    );
+  }
+
+  const isActive = item.status === "Active";
+
+  return (
+    <article
+      style={{
+        background: t.surface,
+        border: `1px solid ${isActive ? t.gold : t.border}`,
+        borderRadius: 20,
+        padding: 16,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        gap: 14,
+      }}
+    >
+      <div
+        style={{
+          height: 132,
+          borderRadius: 14,
+          background: t.surfaceAlt,
+          border: `1px solid ${t.border}`,
+          padding: 14,
+          display: "grid",
+          placeItems: "center",
+          overflow: "hidden",
+        }}
+      >
+        {renderMiniature()}
+      </div>
+
+      <div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+          <span style={{ fontSize: "0.7rem", fontWeight: 700, color: t.gold, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+            {item.family} · v{item.semver}
+          </span>
+          <span
+            style={{
+              fontSize: "0.7rem",
+              fontWeight: 700,
+              padding: "2px 8px",
+              borderRadius: 999,
+              background: isActive ? t.gold : t.surfaceAlt,
+              color: isActive ? "#0A0A0A" : t.muted,
+            }}
+          >
+            {item.status}
+          </span>
+        </div>
+        <h3 style={{ margin: "0 0 10px", fontSize: "0.98rem", color: t.text }}>{item.component_key}</h3>
+        <div style={{ display: "flex", gap: 8 }}>
+          <a
+            href="/studio"
+            style={{
+              flex: 1,
+              textAlign: "center",
+              padding: "8px 10px",
+              borderRadius: 8,
+              border: `1px solid ${t.border}`,
+              color: t.text,
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Preview
+          </a>
+          {onToggleStatus && (
+            <button
+              type="button"
+              onClick={() => onToggleStatus(item)}
+              style={{
+                flex: 1,
+                padding: "8px 10px",
+                borderRadius: 8,
+                border: "none",
+                background: isActive ? t.surfaceAlt : t.gold,
+                color: isActive ? t.text : "#0A0A0A",
+                fontSize: "0.8rem",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {isActive ? "Pause" : "Activate"}
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
 import {
+  SurfaceSwitcherBar,
   ViraNavbar,
   ViraLoader,
   ViraButton,
@@ -31,13 +32,13 @@ export default function StudioPage() {
 
   return (
     <div style={{ minHeight: "100vh", background: t.bg, color: t.text }}>
+      <SurfaceSwitcherBar current="studio" theme={theme} onToggleTheme={toggleTheme} />
       <ViraNavbar
         variant={navVariant}
         tabs={["Overview", "Projects", "Feed", "Timeline"]}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         theme={theme}
-        onToggleTheme={toggleTheme}
       />
 
       <main style={{ maxWidth: 1040, margin: "0 auto", padding: "2rem 1.25rem", display: "grid", gap: "1.5rem" }}>

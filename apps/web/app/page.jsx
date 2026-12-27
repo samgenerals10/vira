@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
 import {
+  SurfaceSwitcherBar,
   MobileTopHeader,
   ViraNavbar,
   SculptedBottomNav,
@@ -64,7 +65,8 @@ export default function HomePage() {
 
   return (
     <div style={{ minHeight: "100vh", background: t.bg, color: t.text, paddingBottom: 110, transition: "background 200ms ease, color 200ms ease" }}>
-      <MobileTopHeader ownerName="Samuel Adjetey Mensah" theme={theme} onToggleTheme={toggleTheme} />
+      <SurfaceSwitcherBar current="portfolio" theme={theme} onToggleTheme={toggleTheme} />
+      <MobileTopHeader ownerName="Samuel Adjetey Mensah" theme={theme} />
       <ViraNavbar
         variant="nav-notched-folder"
         tabs={["Overview", "Projects", "Feed", "Timeline"]}

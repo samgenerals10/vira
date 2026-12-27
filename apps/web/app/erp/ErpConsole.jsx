@@ -1,6 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { VIRA_THEMES } from "@vira/core";
+import {
+  SurfaceSwitcherBar,
+  SculptedBottomNav,
+  CataloguePreviewCard,
+  ViraButton,
+} from "@vira/ui";
 
 const LIFECYCLE_STATES = [
   "Hidden",
@@ -20,12 +27,18 @@ export default function ErpConsole({
   initialCatalogue,
   initialAudits,
 }) {
-  const [tab, setTab] = useState("features");
+  const [theme, setTheme] = useState("night");
+  const [tab, setTab] = useState("catalogue");
+  const [familyFilter, setFamilyFilter] = useState("all");
   const [features, setFeatures] = useState(initialFeatures);
+  const [catalogue, setCatalogue] = useState(initialCatalogue);
   const [audits, setAudits] = useState(initialAudits);
   const [reason, setReason] = useState("Founder release update");
   const [msg, setMsg] = useState("");
   const [healthResult, setHealthResult] = useState(null);
+
+  const t = VIRA_THEMES[theme];
+  const toggleTheme = () => setTheme((prev) => (prev === "night" ? "day" : "night"));
 
   async function handleFeatureChange(key, nextState) {
     setMsg(`Updating ${key} → ${nextState}...`);
@@ -35,10 +48,7 @@ export default function ErpConsole({
       body: JSON.stringify({ key, lifecycle_state: nextState, reason }),
     });
     const data = await res.json();
-    if (!res.ok) {
-      setMsg(`Error: ${data.error}`);
-      return;
-    }
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
     setFeatures((prev) => prev.map((f) => (f.key === key ? data.feature : f)));
     setAudits((prev) => [
       {
@@ -54,188 +64,259 @@ export default function ErpConsole({
     setMsg(`Updated ${key} to ${nextState}.`);
   }
 
+  async function handleToggleCatalogue(item) {
+    const nextStatus = item.status === "Active" ? "Paused" : "Active";
+    setMsg(`Setting ${item.component_key} → ${nextStatus}...`);
+    const res = await fetch("/api/erp/catalogue", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ component_key: item.component_key, status: nextStatus }),
+    });
+    const data = await res.json();
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
+    setCatalogue((prev) => prev.map((c) => (c.component_key === item.component_key ? data.component : c)));
+    setMsg(`${item.component_key} is now ${nextStatus}.`);
+  }
+
   async function runTestBench() {
     setMsg("Running live Deployment Test Bench checks...");
     const res = await fetch("/api/erp/health");
     const data = await res.json();
     setHealthResult(data);
-    setMsg(res.ok ? "All Phase 1 Deployment Test Bench checks passed." : `Check failed: ${data.error}`);
+    setMsg(res.ok ? "All Phase 1 & 2 Deployment Test Bench checks passed." : `Check failed: ${data.error}`);
   }
 
   const tabs = [
+    ["catalogue", "Design Catalogue"],
     ["features", "Feature Lifecycle"],
     ["tenants", "Users & Tenants"],
-    ["catalogue", "Design Catalogue"],
     ["audits", "Audit Log"],
-    ["bench", "Deployment Test Bench"],
+    ["bench", "Test Bench"],
   ];
 
+  const filteredCatalogue =
+    familyFilter === "all" ? catalogue : catalogue.filter((c) => c.family === familyFilter);
+
   return (
-    <main style={{ minHeight: "100vh", padding: "2rem", maxWidth: 1100, margin: "0 auto" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #2C2C2C", paddingBottom: "1rem", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <p style={{ color: "#C5A46D", letterSpacing: "0.16em", fontSize: "0.8rem", margin: 0 }}>
-            VIRA · MANAGEMENT ERP (MVE)
-          </p>
-          <h1 style={{ margin: "0.25rem 0 0", fontSize: "1.75rem" }}>Founder Control Plane</h1>
+    <div style={{ minHeight: "100vh", background: t.bg, color: t.text, paddingBottom: 110, transition: "background 200ms ease, color 200ms ease" }}>
+      <SurfaceSwitcherBar current="erp" theme={theme} onToggleTheme={toggleTheme} />
+
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "1.5rem 1.25rem", display: "grid", gap: "1.5rem" }}>
+        {/* Sculpted ERP Hero Banner */}
+        <section
+          style={{
+            background: t.surface,
+            border: `1px solid ${t.border}`,
+            borderRadius: 24,
+            padding: "1.5rem",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 16,
+          }}
+        >
+          <div>
+            <p style={{ color: t.gold, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: 0 }}>
+              VIRA · MANAGEMENT ERP (MVE)
+            </p>
+            <h1 style={{ margin: "0.25rem 0 0", fontSize: "1.75rem" }}>Founder Control Plane</h1>
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.85rem", color: t.muted }}>
+              {founderEmail} · <strong style={{ color: t.gold }}>{aal} MFA ✓</strong>
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <ViraButton variant="btn-editorial-outline" theme={theme} href="/studio">
+              Open Studio
+            </ViraButton>
+            <ViraButton variant="btn-magnetic-primary" theme={theme} onClick={() => { setTab("bench"); runTestBench(); }}>
+              Run Test Bench
+            </ViraButton>
+          </div>
+        </section>
+
+        {/* Notched Folder-Style ERP Tabs */}
+        <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+          {tabs.map(([id, label]) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTab(id)}
+                style={{
+                  padding: "10px 18px",
+                  borderRadius: 999,
+                  border: `1px solid ${active ? t.gold : t.border}`,
+                  background: active ? t.gold : t.surface,
+                  color: active ? "#0A0A0A" : t.text,
+                  fontWeight: 700,
+                  fontSize: "0.84rem",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
-        <div style={{ textAlign: "right", fontSize: "0.85rem", color: "#858585" }}>
-          <div>{founderEmail} · <strong style={{ color: "#C5A46D" }}>{aal}</strong></div>
-          <a href="/login" style={{ color: "#F5F3EF" }}>Session / MFA</a>
-        </div>
-      </header>
 
-      <nav style={{ display: "flex", gap: 8, marginBottom: "1.5rem", flexWrap: "wrap" }}>
-        {tabs.map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => setTab(id)}
-            style={{
-              padding: "8px 16px",
-              borderRadius: 999,
-              border: "1px solid",
-              borderColor: tab === id ? "#C5A46D" : "#333",
-              background: tab === id ? "#C5A46D" : "#171717",
-              color: tab === id ? "#0A0A0A" : "#F5F3EF",
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+        {msg && (
+          <div style={{ padding: "10px 16px", borderRadius: 12, background: t.surface, border: `1px solid ${t.gold}`, color: t.gold, fontSize: "0.88rem" }}>
+            {msg}
+          </div>
+        )}
 
-      {msg && <p style={{ color: "#C5A46D", marginBottom: "1rem", fontSize: "0.9rem" }}>{msg}</p>}
+        {/* VISUAL DESIGN CATALOGUE */}
+        {tab === "catalogue" && (
+          <section style={{ display: "grid", gap: "1.25rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: "1.25rem" }}>Visual Design Catalogue ({filteredCatalogue.length})</h2>
+                <p style={{ margin: "0.25rem 0 0", fontSize: "0.85rem", color: t.muted }}>
+                  Live Day &amp; Night previews of your approved VIRA components.
+                </p>
+              </div>
+              <div style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4, flexWrap: "wrap" }}>
+                {["all", "navbar", "loader", "button", "section"].map((fam) => {
+                  const act = familyFilter === fam;
+                  return (
+                    <button
+                      key={fam}
+                      type="button"
+                      onClick={() => setFamilyFilter(fam)}
+                      style={{
+                        padding: "6px 14px",
+                        borderRadius: 999,
+                        border: "none",
+                        background: act ? t.gold : "transparent",
+                        color: act ? "#0A0A0A" : t.muted,
+                        fontWeight: 700,
+                        fontSize: "0.78rem",
+                        textTransform: "capitalize",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {fam}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-      {tab === "features" && (
-        <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
-          <div style={{ marginBottom: "1rem" }}>
-            <label style={{ fontSize: "0.85rem", color: "#858585" }}>
-              Audit Reason for State Change:
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 18 }}>
+              {filteredCatalogue.map((item) => (
+                <CataloguePreviewCard
+                  key={item.id || item.component_key}
+                  item={item}
+                  theme={theme}
+                  onToggleStatus={handleToggleCatalogue}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* FEATURE LIFECYCLE */}
+        {tab === "features" && (
+          <section style={{ display: "grid", gap: "1rem" }}>
+            <div style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: 16, padding: "1rem 1.25rem", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <span style={{ fontSize: "0.85rem", color: t.muted }}>Audit Reason:</span>
               <input
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                style={{ marginLeft: 10, padding: "6px 10px", background: "#0A0A0A", color: "#F5F3EF", border: "1px solid #333", borderRadius: 6, width: 280 }}
+                style={{ flex: 1, minWidth: 220, padding: "8px 12px", background: t.bg, color: t.text, border: `1px solid ${t.border}`, borderRadius: 10 }}
               />
-            </label>
-          </div>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid #2C2C2C", color: "#C5A46D", textAlign: "left" }}>
-                <th style={{ padding: "8px 6px" }}>Module Key</th>
-                <th style={{ padding: "8px 6px" }}>Current State</th>
-                <th style={{ padding: "8px 6px" }}>Version</th>
-                <th style={{ padding: "8px 6px" }}>Transition</th>
-              </tr>
-            </thead>
-            <tbody>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14 }}>
               {features.map((f) => (
-                <tr key={f.key} style={{ borderBottom: "1px solid #242424" }}>
-                  <td style={{ padding: "10px 6px", fontWeight: 600 }}>{f.key}</td>
-                  <td style={{ padding: "10px 6px", color: "#C5A46D" }}>{f.lifecycle_state}</td>
-                  <td style={{ padding: "10px 6px", color: "#858585" }}>v{f.version}</td>
-                  <td style={{ padding: "10px 6px" }}>
-                    <select
-                      value={f.lifecycle_state}
-                      onChange={(e) => handleFeatureChange(f.key, e.target.value)}
-                      style={{ background: "#0A0A0A", color: "#F5F3EF", border: "1px solid #333", padding: "5px 8px", borderRadius: 6 }}
-                    >
-                      {LIFECYCLE_STATES.map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
-                    </select>
-                  </td>
-                </tr>
+                <div key={f.key} style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: 18, padding: "1.1rem 1.25rem", display: "grid", gap: 10 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <strong style={{ fontSize: "0.98rem" }}>{f.key}</strong>
+                    <span style={{ fontSize: "0.75rem", color: t.muted }}>v{f.version}</span>
+                  </div>
+                  <select
+                    value={f.lifecycle_state}
+                    onChange={(e) => handleFeatureChange(f.key, e.target.value)}
+                    style={{ background: t.bg, color: t.gold, border: `1px solid ${t.border}`, padding: "8px 10px", borderRadius: 10, fontWeight: 700 }}
+                  >
+                    {LIFECYCLE_STATES.map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </section>
-      )}
+            </div>
+          </section>
+        )}
 
-      {tab === "tenants" && (
-        <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
-          <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Workspaces &amp; Tenants ({initialTenants.length})</h2>
-          {initialTenants.length === 0 ? (
-            <p style={{ color: "#858585" }}>No tenants created yet (founder profile is created in Phase 2).</p>
-          ) : (
-            <ul>
-              {initialTenants.map((t) => (
-                <li key={t.id}>{t.name} ({t.slug}) — {t.kind}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-
-      {tab === "catalogue" && (
-        <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
-          <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Design &amp; Component Catalogue ({initialCatalogue.length})</h2>
-          {initialCatalogue.length === 0 ? (
-            <p style={{ color: "#858585" }}>No components registered yet.</p>
-          ) : (
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
-              <thead>
-                <tr style={{ borderBottom: "1px solid #2C2C2C", color: "#C5A46D", textAlign: "left" }}>
-                  <th style={{ padding: "8px 6px" }}>Component Key</th>
-                  <th style={{ padding: "8px 6px" }}>Family</th>
-                  <th style={{ padding: "8px 6px" }}>Version</th>
-                  <th style={{ padding: "8px 6px" }}>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {initialCatalogue.map((c) => (
-                  <tr key={c.id || c.component_key} style={{ borderBottom: "1px solid #242424" }}>
-                    <td style={{ padding: "9px 6px", fontWeight: 600 }}>{c.component_key}</td>
-                    <td style={{ padding: "9px 6px", color: "#858585" }}>{c.family}</td>
-                    <td style={{ padding: "9px 6px", color: "#858585" }}>v{c.semver}</td>
-                    <td style={{ padding: "9px 6px", color: "#C5A46D" }}>{c.status}</td>
-                  </tr>
+        {/* USERS & TENANTS */}
+        {tab === "tenants" && (
+          <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}` }}>
+            <h2 style={{ marginTop: 0, fontSize: "1.15rem" }}>Workspaces &amp; Tenants ({initialTenants.length})</h2>
+            {initialTenants.length === 0 ? (
+              <p style={{ color: t.muted }}>No tenant workspaces created yet.</p>
+            ) : (
+              <div style={{ display: "grid", gap: 10 }}>
+                {initialTenants.map((tn) => (
+                  <div key={tn.id} style={{ padding: 12, borderRadius: 12, background: t.bg, border: `1px solid ${t.border}` }}>
+                    <strong>{tn.name}</strong> ({tn.slug}) — {tn.kind}
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          )}
-        </section>
-      )}
+              </div>
+            )}
+          </section>
+        )}
 
-      {tab === "audits" && (
-        <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
-          <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Recent Audit Events</h2>
-          {audits.length === 0 ? (
-            <p style={{ color: "#858585" }}>No audit events recorded yet.</p>
-          ) : (
-            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {audits.map((a) => (
-                <li key={a.id} style={{ padding: "8px 0", borderBottom: "1px solid #242424", fontSize: "0.85rem" }}>
-                  <strong style={{ color: "#C5A46D" }}>{a.action}</strong> · {a.resource_id} ·{" "}
-                  <span style={{ color: "#858585" }}>{a.reason}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
+        {/* AUDIT LOG */}
+        {tab === "audits" && (
+          <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 10 }}>
+            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Audit Log</h2>
+            {audits.length === 0 ? (
+              <p style={{ color: t.muted }}>No audit events recorded yet.</p>
+            ) : (
+              audits.map((a) => (
+                <div key={a.id} style={{ padding: "10px 14px", borderRadius: 12, background: t.bg, border: `1px solid ${t.border}`, fontSize: "0.85rem" }}>
+                  <strong style={{ color: t.gold }}>{a.action}</strong> · {a.resource_id} · <span style={{ color: t.muted }}>{a.reason}</span>
+                </div>
+              ))
+            )}
+          </section>
+        )}
 
-      {tab === "bench" && (
-        <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
-          <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Deployment Test Bench</h2>
-          <p style={{ color: "#858585", fontSize: "0.9rem" }}>
-            Verify live database connectivity, Owner MFA (aal2) enforcement, and environment routing on this deployment.
-          </p>
-          <button
-            onClick={runTestBench}
-            style={{ padding: "10px 18px", background: "#C5A46D", color: "#0A0A0A", fontWeight: 700, border: "none", borderRadius: 8, cursor: "pointer" }}
-          >
-            Run Live Health &amp; Gate Check
-          </button>
-          {healthResult && (
-            <pre style={{ marginTop: 16, padding: 14, background: "#0A0A0A", borderRadius: 8, overflowX: "auto", fontSize: "0.85rem", color: "#F5F3EF" }}>
-              {JSON.stringify(healthResult, null, 2)}
-            </pre>
-          )}
-        </section>
-      )}
-    </main>
+        {/* DEPLOYMENT TEST BENCH */}
+        {tab === "bench" && (
+          <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 14 }}>
+            <div>
+              <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Deployment Test Bench</h2>
+              <p style={{ margin: "0.35rem 0 0", color: t.muted, fontSize: "0.9rem" }}>
+                Verify live Supabase connectivity, Owner MFA (aal2) gate, and component catalogue counts.
+              </p>
+            </div>
+            <div>
+              <ViraButton variant="btn-magnetic-primary" theme={theme} onClick={runTestBench}>
+                Run Live Health &amp; Gate Check
+              </ViraButton>
+            </div>
+            {healthResult && (
+              <pre style={{ margin: 0, padding: 14, background: t.bg, border: `1px solid ${t.border}`, borderRadius: 12, overflowX: "auto", fontSize: "0.85rem", color: t.text }}>
+                {JSON.stringify(healthResult, null, 2)}
+              </pre>
+            )}
+          </section>
+        )}
+      </div>
+
+      <SculptedBottomNav
+        items={["Catalogue", "Features", "Audits", "Bench"]}
+        activeItem={tab === "catalogue" ? "Catalogue" : tab === "features" ? "Features" : tab === "audits" ? "Audits" : "Bench"}
+        onSelect={(item) => setTab(item.toLowerCase())}
+        onOrbClick={toggleTheme}
+        theme={theme}
+      />
+    </div>
   );
 }
