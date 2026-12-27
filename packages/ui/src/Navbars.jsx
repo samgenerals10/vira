@@ -207,7 +207,7 @@ export function ViraNavbar({
             <ViraMark size={26} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={15} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em", marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
           </a>
 
@@ -263,7 +263,7 @@ export function ViraNavbar({
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
           </a>
           <nav style={{ display: "flex", gap: 8 }}>
@@ -307,7 +307,7 @@ export function ViraNavbar({
             </span>
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
           </a>
           <nav style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -352,7 +352,7 @@ export function ViraNavbar({
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
           </a>
           <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 6 }}>
@@ -393,7 +393,7 @@ export function ViraNavbar({
             <ViraMark size={24} theme="white" animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={15} theme="white" />
-              <div style={{ fontSize: "0.62rem", color: "#2A2419", marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <div style={{ fontSize: "0.62rem", color: "#2A2419", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
           </a>
           {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}

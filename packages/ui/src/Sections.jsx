@@ -13,7 +13,7 @@ import { ViraWordmark } from "./ViraWordmark";
 export function EditorialBanner({
   kicker = "SAMUEL ADJETEY MENSAH · ENGINEER · EDUCATOR · INNOVATOR",
   headline = "VIRA",
-  abbreviation = "Visibility, Identity, Résumé & Achievements — Your identity. Beyond a résumé. A living professional monograph and modular platform where verified work, credentials, and craft stay under your control.",
+  abbreviation = "Verified Identity of Résumé and Achievement — Your identity. Beyond a résumé. A living professional monograph and modular platform where verified work, credentials, and craft stay under your control.",
   theme = "white",
 }) {
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
