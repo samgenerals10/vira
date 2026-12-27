@@ -35,6 +35,7 @@ export default function SystemConsole({
   initialAudits,
   initialInquiries = [],
   initialCredentials = [],
+  initialDeals = [],
   initialConfig,
 }) {
   const router = useRouter();
@@ -46,6 +47,40 @@ export default function SystemConsole({
   const [features, setFeatures] = useState(initialFeatures);
   const [catalogue, setCatalogue] = useState(initialCatalogue);
   const [credentials, setCredentials] = useState(initialCredentials);
+  const [deals, setDeals] = useState(initialDeals);
+
+  async function promoteInquiryToDeal(inq) {
+    setMsg(`Creating CRM deal for ${inq.sender_name}...`);
+    const res = await fetch("/api/crm/deals", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        inquiry_id: inq.id,
+        client_name: inq.sender_name,
+        client_email: inq.sender_email,
+        scope: inq.scope,
+        value_usd: 2500,
+        notes: inq.message,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
+    setDeals((prev) => [data.deal, ...prev]);
+    setTab("crm");
+    setMsg(`CRM Deal created for ${inq.sender_name}!`);
+  }
+
+  async function updateDealStage(id, stage) {
+    const res = await fetch("/api/crm/deals", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, stage }),
+    });
+    const data = await res.json();
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
+    setDeals((prev) => prev.map((d) => (d.id === id ? data.deal : d)));
+    setMsg(`Deal moved to ${stage}.`);
+  }
   const [audits, setAudits] = useState(initialAudits);
 
   async function updateCredentialStatus(id, status) {
@@ -274,6 +309,7 @@ export default function SystemConsole({
     { id: "catalogue", label: "Design Catalogue" },
     { id: "credentials", label: `Trust Ledger (${credentials.length})` },
     { id: "inquiries", label: `Inquiries (${initialInquiries.length})` },
+    { id: "crm", label: `CRM Pipeline (${deals.length})` },
     { id: "features", label: "Feature Lifecycle" },
     { id: "tenants", label: "Users & Tenants" },
     { id: "audits", label: "Audit Log" },
@@ -841,6 +877,32 @@ export default function SystemConsole({
             </section>
           )}
 
+          {/* CRM DEAL PIPELINE */}
+          {tab === "crm" && (
+            <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
+              <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Consultant CRM Pipeline ({deals.length})</h2>
+              {deals.length === 0 ? (
+                <p style={{ color: t.muted, margin: 0 }}>No CRM deals yet. Promote any Inquiry from the Inquiries tab.</p>
+              ) : (
+                <div style={{ display: "grid", gap: 10 }}>
+                  {deals.map((d) => (
+                    <article key={d.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                      <div>
+                        <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6D4AFF" }}>{d.scope} · ${d.value_usd}</div>
+                        <strong>{d.client_name}</strong> <span style={{ fontSize: "0.8rem", color: t.muted }}>({d.client_email})</span>
+                      </div>
+                      <select value={d.stage} onChange={(e) => updateDealStage(d.id, e.target.value)} style={{ ...inputStyle, width: "auto" }}>
+                        {["lead", "proposal", "contracted", "in_progress", "invoiced", "paid"].map((st) => (
+                          <option key={st} value={st}>{st}</option>
+                        ))}
+                      </select>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
           {/* INCOMING HIRE ME / COMMISSION INQUIRIES */}
           {tab === "inquiries" && (
             <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
@@ -855,7 +917,10 @@ export default function SystemConsole({
                         <strong>{inq.sender_name} · <span style={{ color: "#6D4AFF" }}>{inq.scope}</span></strong>
                         <span style={{ fontSize: "0.78rem", color: t.muted }}>{inq.sender_email}</span>
                       </div>
-                      <p style={{ margin: 0, fontSize: "0.86rem", color: t.muted, lineHeight: 1.5 }}>{inq.message}</p>
+                      <p style={{ margin: "0 0 8px", fontSize: "0.86rem", color: t.muted, lineHeight: 1.5 }}>{inq.message}</p>
+                      <button type="button" onClick={() => promoteInquiryToDeal(inq)} className="vira-knob-btn" style={{ padding: "5px 12px", borderRadius: 999, border: "none", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer" }}>
+                        Promote to CRM Deal →
+                      </button>
                     </article>
                   ))}
                 </div>

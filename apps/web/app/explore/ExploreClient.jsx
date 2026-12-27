@@ -52,6 +52,9 @@ export default function ExploreClient({ initialPlans = [], initialPortfolios = [
             <ViraButton variant="btn-editorial-outline" theme="black" href="/verify">
               Trust Ledger
             </ViraButton>
+            <ViraButton variant="btn-editorial-outline" theme="black" href="/marketplace">
+              Creator Markets
+            </ViraButton>
             <ViraButton variant="btn-editorial-outline" theme="black" href="/workspace">
               Member Workspace
             </ViraButton>
