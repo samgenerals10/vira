@@ -177,8 +177,8 @@ export function CataloguePreviewCard({
               className={isApplied ? "vira-hover-item" : "vira-knob-btn"}
               style={{
                 flex: 1,
-                padding: "8px 10px",
-                borderRadius: 8,
+                padding: "9px 14px",
+                borderRadius: 999,
                 border: isApplied ? `1px solid ${t.border}` : "none",
                 background: isApplied ? t.surfaceAlt : t.goldFoil,
                 color: isApplied ? t.text : "#0A0A0A",
