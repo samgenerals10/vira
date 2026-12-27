@@ -2,10 +2,11 @@
 
 /**
  * Unlettered VIRA square frame + champagne-gold top-right corner mark.
- * Adapts automatically to Day (Ivory) and Night (Obsidian) themes.
+ * Adapts automatically to White (#0A0A0A frame) and Black (#F5F3EF frame) themes.
  */
-export function ViraMark({ size = 28, theme = "night" }) {
-  const frameColor = theme === "day" ? "#0A0A0A" : "#F5F3EF";
+export function ViraMark({ size = 28, theme = "white" }) {
+  const isBlack = theme === "black" || theme === "night";
+  const frameColor = isBlack ? "#F5F3EF" : "#0A0A0A";
   const gold = "#C5A46D";
   const corner = Math.round(size * 0.42);
 

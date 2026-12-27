@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
 import {
-  SurfaceSwitcherBar,
+  MobileTopHeader,
+  ViraNavbar,
   SculptedBottomNav,
   CataloguePreviewCard,
   ViraButton,
@@ -26,8 +27,10 @@ export default function ErpConsole({
   initialTenants,
   initialCatalogue,
   initialAudits,
+  initialConfig,
 }) {
-  const [theme, setTheme] = useState("night");
+  const [theme, setTheme] = useState(initialConfig?.active_theme || "white");
+  const [activeConfig, setActiveConfig] = useState(initialConfig || {});
   const [tab, setTab] = useState("catalogue");
   const [familyFilter, setFamilyFilter] = useState("all");
   const [features, setFeatures] = useState(initialFeatures);
@@ -37,8 +40,38 @@ export default function ErpConsole({
   const [msg, setMsg] = useState("");
   const [healthResult, setHealthResult] = useState(null);
 
-  const t = VIRA_THEMES[theme];
-  const toggleTheme = () => setTheme((prev) => (prev === "night" ? "day" : "night"));
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  async function toggleTheme() {
+    const next = theme === "white" ? "black" : "white";
+    setTheme(next);
+    await fetch("/api/erp/active-design", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ active_theme: next }),
+    });
+  }
+
+  async function handleApplyDesign(item) {
+    const field =
+      item.family === "navbar"
+        ? "active_navbar"
+        : item.family === "loader"
+          ? "active_loader"
+          : item.family === "button"
+            ? "active_button"
+            : null;
+    if (!field) return;
+    setMsg(`Applying ${item.component_key} across live app...`);
+    const res = await fetch("/api/erp/active-design", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ [field]: item.component_key }),
+    });
+    const data = await res.json();
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
+    setActiveConfig(data.config);
+    setMsg(`Applied ${item.component_key} to the live application.`);
+  }
 
   async function handleFeatureChange(key, nextState) {
     setMsg(`Updating ${key} → ${nextState}...`);
@@ -98,8 +131,14 @@ export default function ErpConsole({
     familyFilter === "all" ? catalogue : catalogue.filter((c) => c.family === familyFilter);
 
   return (
-    <div style={{ minHeight: "100vh", background: t.bg, color: t.text, paddingBottom: 110, transition: "background 200ms ease, color 200ms ease" }}>
-      <SurfaceSwitcherBar current="erp" theme={theme} onToggleTheme={toggleTheme} />
+    <div className="vira-page-pad" style={{ minHeight: "100vh", background: t.bg, color: t.text, transition: "background 200ms ease, color 200ms ease" }}>
+      <MobileTopHeader ownerName="Founder ERP" current="erp" theme={theme} onToggleTheme={toggleTheme} />
+      <ViraNavbar
+        variant={activeConfig?.active_navbar || "nav-liquid-mercury-foil"}
+        current="erp"
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "1.5rem 1.25rem", display: "grid", gap: "1.5rem" }}>
         {/* Sculpted ERP Hero Banner */}
@@ -206,14 +245,22 @@ export default function ErpConsole({
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 18 }}>
-              {filteredCatalogue.map((item) => (
-                <CataloguePreviewCard
-                  key={item.id || item.component_key}
-                  item={item}
-                  theme={theme}
-                  onToggleStatus={handleToggleCatalogue}
-                />
-              ))}
+              {filteredCatalogue.map((item) => {
+                const isApplied =
+                  activeConfig?.active_navbar === item.component_key ||
+                  activeConfig?.active_loader === item.component_key ||
+                  activeConfig?.active_button === item.component_key;
+                return (
+                  <CataloguePreviewCard
+                    key={item.id || item.component_key}
+                    item={item}
+                    theme={theme}
+                    isApplied={isApplied}
+                    onApply={handleApplyDesign}
+                    onToggleStatus={handleToggleCatalogue}
+                  />
+                );
+              })}
             </div>
           </section>
         )}

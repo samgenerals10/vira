@@ -4,87 +4,23 @@ import { ViraMark } from "./ViraMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { VIRA_THEMES } from "@vira/core";
 
-/**
- * Unified clickable surface switcher (Portfolio · Studio · ERP · Account)
- * so users never have to memorize URLs.
- */
-export function SurfaceSwitcherBar({ current = "portfolio", theme = "night", onToggleTheme }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
-  const surfaces = [
-    { id: "portfolio", label: "Portfolio", href: "/" },
-    { id: "studio", label: "Studio", href: "/studio" },
-    { id: "erp", label: "ERP", href: "/erp" },
-    { id: "login", label: "Account", href: "/login" },
-  ];
-
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "10px 18px",
-        background: t.surface,
-        borderBottom: `1px solid ${t.border}`,
-        gap: 10,
-        flexWrap: "wrap",
-      }}
-    >
-      <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-        <ViraMark size={22} theme={theme} />
-        <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.08em", fontSize: "0.88rem" }}>VIRA</span>
-      </a>
-
-      <nav
-        aria-label="Unified Surface Switcher"
-        style={{
-          display: "inline-flex",
-          padding: 3,
-          borderRadius: 999,
-          background: t.bg,
-          border: `1px solid ${t.border}`,
-          gap: 3,
-        }}
-      >
-        {surfaces.map((s) => {
-          const active = current === s.id;
-          return (
-            <a
-              key={s.id}
-              href={s.href}
-              style={{
-                padding: "6px 14px",
-                borderRadius: 999,
-                background: active ? t.gold : "transparent",
-                color: active ? "#0A0A0A" : t.muted,
-                fontWeight: active ? 700 : 600,
-                fontSize: "0.8rem",
-                textDecoration: "none",
-              }}
-            >
-              {s.label}
-            </a>
-          );
-        })}
-      </nav>
-
-      {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
-    </div>
-  );
-}
+const SURFACES = [
+  { id: "portfolio", label: "Portfolio", href: "/" },
+  { id: "studio", label: "Studio", href: "/studio" },
+  { id: "erp", label: "ERP", href: "/erp" },
+  { id: "login", label: "Account", href: "/login" },
+];
 
 /**
- * Mobile Top Header (390px+) + Day/Night Toggle.
+ * Mobile-ONLY Top Header (< 768px). Hidden on Tablet/Desktop.
  */
-export function MobileTopHeader({ ownerName = "Samuel A. Mensah", theme = "night", onToggleTheme }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+export function MobileTopHeader({ ownerName = "Samuel A. Mensah", current = "portfolio", theme = "white", onToggleTheme }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
   return (
     <header
+      className="vira-mobile-only"
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "14px 20px",
+        padding: "12px 16px",
         background: t.surface,
         borderBottom: `1px solid ${t.border}`,
         position: "sticky",
@@ -92,36 +28,62 @@ export function MobileTopHeader({ ownerName = "Samuel A. Mensah", theme = "night
         zIndex: 30,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <ViraMark size={24} theme={theme} />
-        <div>
-          <div style={{ fontSize: "0.85rem", fontWeight: 700, color: t.text }}>{ownerName}</div>
-          <div style={{ fontSize: "0.68rem", color: t.gold, letterSpacing: "0.1em" }}>● ACCRA · AVAILABLE</div>
-        </div>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+        <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+          <ViraMark size={22} theme={theme} />
+          <div>
+            <div style={{ fontSize: "0.84rem", fontWeight: 700, color: t.text }}>{ownerName}</div>
+            <div style={{ fontSize: "0.66rem", color: t.gold, fontWeight: 700, letterSpacing: "0.08em" }}>● VIRA</div>
+          </div>
+        </a>
         {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+      </div>
+      <div style={{ display: "flex", gap: 6, marginTop: 10, overflowX: "auto" }}>
+        {SURFACES.map((s) => {
+          const active = current === s.id;
+          return (
+            <a
+              key={s.id}
+              href={s.href}
+              style={{
+                padding: "5px 12px",
+                borderRadius: 999,
+                background: active ? t.goldFoil : t.bg,
+                color: active ? "#0A0A0A" : t.muted,
+                border: `1px solid ${active ? "transparent" : t.border}`,
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {s.label}
+            </a>
+          );
+        })}
       </div>
     </header>
   );
 }
 
 /**
- * Sculpted Bottom Nav with Concave U-Notch & Floating Champagne Gold Orb (Mobile).
+ * Mobile-ONLY Sculpted Bottom Nav with Concave U-Notch & Floating Gold Foil Orb (< 768px).
+ * Hidden automatically on Tablet & Desktop screens.
  */
 export function SculptedBottomNav({
   items = ["Home", "Work", "Feed", "Menu"],
   activeItem = "Home",
   onSelect,
   onOrbClick,
-  theme = "night",
+  theme = "white",
 }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
   const left = items.slice(0, 2);
   const right = items.slice(2, 4);
 
   return (
     <nav
+      className="vira-mobile-only"
       aria-label="Mobile Bottom Navigation"
       style={{
         position: "fixed",
@@ -142,7 +104,7 @@ export function SculptedBottomNav({
           borderRadius: 32,
           background: t.surface,
           border: `1px solid ${t.border}`,
-          boxShadow: "0 14px 36px rgba(0,0,0,0.35)",
+          boxShadow: "0 14px 36px rgba(0,0,0,0.22)",
           position: "relative",
         }}
       >
@@ -173,7 +135,7 @@ export function SculptedBottomNav({
               width: 54,
               height: 54,
               borderRadius: "50%",
-              background: t.gold,
+              background: t.goldFoil,
               color: "#0A0A0A",
               border: `4px solid ${t.bg}`,
               fontSize: "1.4rem",
@@ -210,156 +172,243 @@ export function SculptedBottomNav({
 }
 
 /**
- * Multi-variant VIRA Navbar supporting all approved Pinterest-flair styles
- * across Day & Night themes.
+ * Unified Desktop/Tablet Top Navbar (>= 768px) supporting Stitch, Subframe, Figma & Nano Banana designs.
+ * Hidden on Mobile (< 768px) where MobileTopHeader + SculptedBottomNav take over.
  */
 export function ViraNavbar({
-  variant = "nav-notched-folder",
-  tabs = ["Overview", "Projects", "Feed", "Timeline"],
-  activeTab = "Overview",
-  onTabChange,
-  theme = "night",
+  variant = "nav-liquid-mercury-foil",
+  current = "portfolio",
+  theme = "white",
   onToggleTheme,
 }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  const isBlack = t.mode === "black";
 
-  if (variant === "nav-pill-in-pill") {
+  // 1. Nano Banana: Liquid Mercury & Champagne Gold Foil Specular Pill
+  if (variant === "nav-liquid-mercury-foil" || variant === "nav-liquid-glass") {
     return (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "12px 20px",
-          background: t.bg,
-          borderBottom: `1px solid ${t.border}`,
-          gap: 12,
-          flexWrap: "wrap",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <ViraMark size={24} theme={theme} />
-          <span style={{ fontWeight: 700, color: t.text }}>VIRA</span>
-        </div>
+      <div className="vira-desktop-only" style={{ padding: "14px 24px 6px", position: "sticky", top: 0, zIndex: 30 }}>
         <div
           style={{
-            display: "inline-flex",
-            padding: 4,
+            maxWidth: 1120,
+            margin: "0 auto",
+            padding: "10px 18px",
             borderRadius: 999,
-            background: t.surface,
-            border: `1px solid ${t.border}`,
-            gap: 4,
+            background: isBlack
+              ? "linear-gradient(180deg, rgba(36,36,36,0.88) 0%, rgba(16,16,16,0.92) 100%)"
+              : "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(244,240,232,0.92) 100%)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(197, 164, 109, 0.55)",
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 32px rgba(0,0,0,0.14)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
           }}
         >
-          {tabs.map((tab) => {
-            const active = activeTab === tab;
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <ViraMark size={24} theme={theme} />
+            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.1em", fontSize: "0.9rem" }}>VIRA</span>
+          </a>
+
+          <nav style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            {SURFACES.map((s) => {
+              const active = current === s.id;
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  style={{
+                    padding: "7px 16px",
+                    borderRadius: 999,
+                    background: active ? t.goldFoil : "transparent",
+                    color: active ? "#0A0A0A" : t.text,
+                    fontWeight: active ? 700 : 500,
+                    fontSize: "0.84rem",
+                    textDecoration: "none",
+                    boxShadow: active ? "inset 0 1px 0 rgba(255,255,255,0.5)" : "none",
+                  }}
+                >
+                  {s.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Nano Banana: 3D Layered Glass Deck
+  if (variant === "nav-3d-glass-deck") {
+    return (
+      <div className="vira-desktop-only" style={{ padding: "14px 24px 10px" }}>
+        <div
+          style={{
+            maxWidth: 1120,
+            margin: "0 auto",
+            padding: "12px 22px",
+            borderRadius: 16,
+            background: t.surface,
+            border: `1px solid ${t.border}`,
+            boxShadow: `6px 8px 0px ${isBlack ? "#2A2419" : "#DFBF7A"}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <ViraMark size={24} theme={theme} />
+            <span style={{ fontWeight: 800, color: t.text }}>VIRA · DECK</span>
+          </a>
+          <nav style={{ display: "flex", gap: 8 }}>
+            {SURFACES.map((s) => {
+              const active = current === s.id;
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  style={{
+                    padding: "7px 14px",
+                    borderRadius: 8,
+                    background: active ? t.goldFoil : t.bg,
+                    color: active ? "#0A0A0A" : t.text,
+                    border: `1px solid ${active ? "transparent" : t.border}`,
+                    fontWeight: 700,
+                    fontSize: "0.82rem",
+                    textDecoration: "none",
+                  }}
+                >
+                  {s.label}
+                </a>
+              );
+            })}
+          </nav>
+          {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Nano Banana / Stitch: Orbital Corner Arc
+  if (variant === "nav-orbital-arc") {
+    return (
+      <div className="vira-desktop-only" style={{ padding: "12px 24px", borderBottom: `1px solid ${t.border}`, background: t.surface }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
+            <span style={{ padding: 6, borderRadius: "50%", border: "1px dashed #C5A46D" }}>
+              <ViraMark size={20} theme={theme} />
+            </span>
+            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA ORBIT</span>
+          </a>
+          <nav style={{ display: "flex", alignItems: "center", gap: 22 }}>
+            {SURFACES.map((s) => {
+              const active = current === s.id;
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    color: active ? "#A88444" : t.muted,
+                    fontWeight: active ? 700 : 500,
+                    fontSize: "0.85rem",
+                    textDecoration: "none",
+                  }}
+                >
+                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: active ? t.goldFoil : t.border }} />
+                  {s.label}
+                </a>
+              );
+            })}
+          </nav>
+          {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        </div>
+      </div>
+    );
+  }
+
+  // 4. Pill-in-Pill
+  if (variant === "nav-pill-in-pill") {
+    return (
+      <div className="vira-desktop-only" style={{ padding: "12px 24px", background: t.bg, borderBottom: `1px solid ${t.border}` }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <ViraMark size={24} theme={theme} />
+            <span style={{ fontWeight: 800, color: t.text }}>VIRA</span>
+          </a>
+          <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4 }}>
+            {SURFACES.map((s) => {
+              const active = current === s.id;
+              return (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  style={{
+                    padding: "7px 16px",
+                    borderRadius: 999,
+                    background: active ? t.goldFoil : "transparent",
+                    color: active ? "#0A0A0A" : t.muted,
+                    fontWeight: 700,
+                    fontSize: "0.82rem",
+                    textDecoration: "none",
+                  }}
+                >
+                  {s.label}
+                </a>
+              );
+            })}
+          </nav>
+          {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        </div>
+      </div>
+    );
+  }
+
+  // 5. Default / Notched Folder Tab (with Champagne Gold Foil header)
+  return (
+    <div className="vira-desktop-only" style={{ background: t.goldFoil, padding: "12px 24px 0" }}>
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <ViraMark size={24} theme="white" />
+            <span style={{ fontWeight: 800, color: "#0A0A0A", letterSpacing: "0.08em" }}>VIRA</span>
+          </a>
+          {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        </div>
+        <nav style={{ display: "flex", gap: 6 }}>
+          {SURFACES.map((s) => {
+            const active = current === s.id;
             return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => onTabChange?.(tab)}
+              <a
+                key={s.id}
+                href={s.href}
                 style={{
-                  padding: "7px 16px",
-                  borderRadius: 999,
-                  border: "none",
-                  background: active ? t.gold : "transparent",
-                  color: active ? "#0A0A0A" : t.muted,
-                  fontWeight: active ? 700 : 500,
-                  fontSize: "0.82rem",
-                  cursor: "pointer",
+                  padding: "10px 20px",
+                  borderTopLeftRadius: 16,
+                  borderTopRightRadius: 16,
+                  background: active ? t.bg : "transparent",
+                  color: active ? t.text : "#0A0A0A",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  textDecoration: "none",
                 }}
               >
-                {tab}
-              </button>
+                {s.label}
+              </a>
             );
           })}
-        </div>
-        {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
-      </div>
-    );
-  }
-
-  if (variant === "nav-liquid-glass") {
-    return (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          margin: "12px auto",
-          padding: "10px 20px",
-          maxWidth: 980,
-          borderRadius: 999,
-          background: theme === "day" ? "rgba(255,255,255,0.78)" : "rgba(23,23,23,0.78)",
-          backdropFilter: "blur(14px)",
-          border: `1px solid ${t.gold}`,
-          boxShadow: "0 10px 30px rgba(0,0,0,0.22)",
-          gap: 12,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <ViraMark size={22} theme={theme} />
-          <span style={{ fontWeight: 700, color: t.text, fontSize: "0.9rem" }}>VIRA</span>
-        </div>
-        <div style={{ display: "flex", gap: 18 }}>
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => onTabChange?.(tab)}
-              style={{
-                background: "none",
-                border: "none",
-                color: activeTab === tab ? t.gold : t.muted,
-                fontWeight: activeTab === tab ? 700 : 500,
-                fontSize: "0.84rem",
-                cursor: "pointer",
-              }}
-            >
-              {activeTab === tab ? `● ${tab}` : tab}
-            </button>
-          ))}
-        </div>
-        {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
-      </div>
-    );
-  }
-
-  // Default: nav-notched-folder (Sculpted curved folder tab merging into page)
-  return (
-    <div style={{ background: t.gold, paddingTop: 12, paddingLeft: 16, paddingRight: 16 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <ViraMark size={24} theme="day" />
-          <span style={{ fontWeight: 800, color: "#0A0A0A", letterSpacing: "0.08em" }}>VIRA</span>
-        </div>
-        {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
-      </div>
-      <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
-        {tabs.map((tab) => {
-          const active = activeTab === tab;
-          return (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => onTabChange?.(tab)}
-              style={{
-                padding: "10px 18px",
-                border: "none",
-                borderTopLeftRadius: 16,
-                borderTopRightRadius: 16,
-                background: active ? t.bg : "transparent",
-                color: active ? t.text : "#0A0A0A",
-                fontWeight: active ? 700 : 600,
-                fontSize: "0.85rem",
-                cursor: "pointer",
-              }}
-            >
-              {tab}
-            </button>
-          );
-        })}
+        </nav>
       </div>
     </div>
   );
 }
+
+/**
+ * Legacy alias kept so existing imports keep working cleanly.
+ */
+export const SurfaceSwitcherBar = ViraNavbar;
