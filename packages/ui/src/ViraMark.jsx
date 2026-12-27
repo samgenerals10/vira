@@ -2,9 +2,10 @@
 
 /**
  * Official VIRA Mark — exact gapped square frame + Champagne Gold top-right L-corner.
- * Transparent background; adapts automatically to White (#0A0A0A frame) and Black (#F5F3EF frame).
+ * Animates with the 5-second reveal sequence inside navbars and loaders.
+ * Transparent background; adapts to White (#0A0A0A) and Black (#F5F3EF) themes.
  */
-export function ViraMark({ size = 28, theme = "white" }) {
+export function ViraMark({ size = 28, theme = "white", animated = true }) {
   const isBlack = theme === "black" || theme === "night";
   const frameColor = isBlack ? "#F5F3EF" : "#0A0A0A";
 
@@ -25,8 +26,22 @@ export function ViraMark({ size = 28, theme = "white" }) {
           <stop offset="100%" stopColor="#A88444" />
         </linearGradient>
       </defs>
-      <path d="M35 10 H10 V54 H54 V29" stroke={frameColor} strokeWidth="6" strokeLinecap="square" />
-      <path d="M40 10 H54 V24" stroke="url(#viraGoldFoilGrad)" strokeWidth="6.5" strokeLinecap="square" />
+      <path
+        className={animated ? "vira-anim-frame" : undefined}
+        d="M35 10 H10 V54 H54 V29"
+        stroke={frameColor}
+        strokeWidth="6"
+        strokeLinecap="square"
+        pathLength="100"
+      />
+      <path
+        className={animated ? "vira-anim-corner" : undefined}
+        d="M40 10 H54 V24"
+        stroke="url(#viraGoldFoilGrad)"
+        strokeWidth="6.5"
+        strokeLinecap="square"
+        pathLength="100"
+      />
     </svg>
   );
 }

@@ -209,10 +209,10 @@ export default function LoginPage() {
 
             <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
               <a
-                href="/erp"
+                href="/system"
                 style={{ ...btnStyle, textAlign: "center", textDecoration: "none", display: "block" }}
               >
-                Open /erp
+                Open System
               </a>
               <button
                 type="button"

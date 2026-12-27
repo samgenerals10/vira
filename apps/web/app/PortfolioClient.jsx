@@ -80,7 +80,7 @@ export default function PortfolioClient({ initialConfig }) {
           <span>VIRA · Your identity. Beyond a résumé.</span>
           <div style={{ display: "flex", gap: 16 }}>
             <a href="/studio" style={{ color: "#A88444", textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
-            <a href="/erp" style={{ color: t.text, textDecoration: "none", fontWeight: 700 }}>Founder ERP</a>
+            <a href="/system" style={{ color: t.text, textDecoration: "none", fontWeight: 700 }}>VIRA System</a>
           </div>
         </footer>
       </main>

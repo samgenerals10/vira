@@ -31,8 +31,8 @@ export default function StudioClient({ initialConfig }) {
 
   return (
     <div className="vira-page-pad" style={{ minHeight: "100vh", background: t.bg, color: t.text, transition: "background 200ms ease, color 200ms ease" }}>
-      <MobileTopHeader ownerName="Portfolio Studio" current="erp" theme={theme} onToggleTheme={toggleTheme} />
-      <ViraNavbar variant={navVariant} current="erp" theme={theme} onToggleTheme={toggleTheme} />
+      <MobileTopHeader ownerName="Portfolio Studio" current="system" theme={theme} onToggleTheme={toggleTheme} />
+      <ViraNavbar variant={navVariant} current="system" theme={theme} onToggleTheme={toggleTheme} />
 
       <main style={{ maxWidth: 1120, margin: "0 auto", padding: "1.75rem 1.25rem", display: "grid", gap: "1.5rem" }}>
         <section style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: 20, padding: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
@@ -42,8 +42,8 @@ export default function StudioClient({ initialConfig }) {
             </p>
             <h1 style={{ margin: "0.25rem 0 0", fontSize: "1.6rem" }}>Live Component &amp; Theme Previewer</h1>
           </div>
-          <ViraButton variant="btn-editorial-outline" theme={theme} href="/erp">
-            ← Back to ERP Sidebar
+          <ViraButton variant="btn-editorial-outline" theme={theme} href="/system">
+            ← Back to System Sidebar
           </ViraButton>
         </section>
 
@@ -85,7 +85,7 @@ export default function StudioClient({ initialConfig }) {
         <EditorialBanner theme={theme} />
       </main>
 
-      <SculptedBottomNav items={["Home", "Studio", "ERP", "Settings"]} activeItem="Studio" onOrbClick={toggleTheme} theme={theme} />
+      <SculptedBottomNav items={["Home", "Studio", "System", "Settings"]} activeItem="Studio" onOrbClick={toggleTheme} theme={theme} />
     </div>
   );
 }

@@ -6,8 +6,7 @@ import { VIRA_THEMES } from "@vira/core";
 
 const SURFACES = [
   { id: "portfolio", label: "Portfolio", href: "/" },
-  { id: "erp", label: "ERP", href: "/erp" },
-  { id: "settings", label: "Settings", href: "/settings" },
+  { id: "system", label: "System", href: "/system" },
 ];
 
 /**

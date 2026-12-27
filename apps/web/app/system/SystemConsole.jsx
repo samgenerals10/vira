@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { VIRA_THEMES } from "@vira/core";
 import {
@@ -10,7 +10,9 @@ import {
   CataloguePreviewCard,
   ViraButton,
   ViraMark,
+  ThemeToggle,
 } from "@vira/ui";
+import { createClient } from "../../lib/supabase/client";
 
 const LIFECYCLE_STATES = [
   "Hidden",
@@ -22,8 +24,9 @@ const LIFECYCLE_STATES = [
   "Retired",
 ];
 
-export default function ErpConsole({
+export default function SystemConsole({
   founderEmail,
+  founderId,
   aal,
   initialFeatures,
   initialTenants,
@@ -32,6 +35,7 @@ export default function ErpConsole({
   initialConfig,
 }) {
   const router = useRouter();
+  const supabaseRef = useRef(null);
   const [theme, setTheme] = useState(initialConfig?.active_theme || "white");
   const [activeConfig, setActiveConfig] = useState(initialConfig || {});
   const [tab, setTab] = useState("catalogue");
@@ -39,10 +43,29 @@ export default function ErpConsole({
   const [features, setFeatures] = useState(initialFeatures);
   const [catalogue, setCatalogue] = useState(initialCatalogue);
   const [audits, setAudits] = useState(initialAudits);
-  const [reason, setReason] = useState("Founder release update");
+  const [reason, setReason] = useState("Founder system update");
   const [msg, setMsg] = useState("");
   const [busyKey, setBusyKey] = useState(null);
   const [healthResult, setHealthResult] = useState(null);
+
+  // Section 05 Comprehensive Settings State
+  const [settings, setSettings] = useState({
+    displayName: "Samuel Adjetey Mensah",
+    headline: "Engineer · Educator · Innovator",
+    language: "English",
+    timezone: "Africa/Accra (GMT+0)",
+    availability: "Open for Principal Advisory & Projects",
+    portfolioVisibility: "Public",
+    searchIndexing: true,
+    passwordProtectedCases: false,
+    motionIntensity: "Full (5s Reveal)",
+    emailAlerts: true,
+    enquiryAlerts: true,
+    marketingOptIn: false,
+    aiMode: "Portfolio Assistant Only",
+    aiTone: "Executive & Concise",
+    recruitmentOptIn: false,
+  });
 
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
 
@@ -88,7 +111,7 @@ export default function ErpConsole({
         return;
       }
       setActiveConfig(data.config);
-      setMsg(`Applied ${item.component_key} — live across Portfolio, Studio & ERP.`);
+      setMsg(`Applied ${item.component_key} — live across Portfolio, Studio & System.`);
       router.refresh();
     } catch (err) {
       setMsg(`Network error: ${err.message}`);
@@ -154,7 +177,13 @@ export default function ErpConsole({
     const res = await fetch("/api/erp/health");
     const data = await res.json();
     setHealthResult(data);
-    setMsg(res.ok ? "All Deployment Test Bench checks passed." : `Check failed: ${data.error}`);
+    setMsg(res.ok ? "All System Deployment Test Bench checks passed." : `Check failed: ${data.error}`);
+  }
+
+  async function handleSignOut() {
+    if (!supabaseRef.current) supabaseRef.current = createClient();
+    await supabaseRef.current.auth.signOut();
+    window.location.href = "/login";
   }
 
   const sidebarItems = [
@@ -163,28 +192,48 @@ export default function ErpConsole({
     { id: "tenants", label: "Users & Tenants" },
     { id: "audits", label: "Audit Log" },
     { id: "bench", label: "Test Bench" },
+    { id: "settings", label: "Settings (All Controls)" },
     { id: "account", label: "Account Profile" },
   ];
 
   const filteredCatalogue =
     familyFilter === "all" ? catalogue : catalogue.filter((c) => c.family === familyFilter);
 
+  const settingCard = {
+    background: t.surface,
+    border: `1px solid ${t.border}`,
+    borderRadius: 18,
+    padding: "1.25rem",
+    display: "grid",
+    gap: 10,
+  };
+  const inputStyle = {
+    width: "100%",
+    padding: "8px 10px",
+    borderRadius: 8,
+    background: t.bg,
+    color: t.text,
+    border: `1px solid ${t.border}`,
+    boxSizing: "border-box",
+    marginTop: 4,
+  };
+
   return (
     <div className="vira-page-pad" style={{ minHeight: "100vh", background: t.bg, color: t.text, transition: "background 200ms ease, color 200ms ease" }}>
-      <MobileTopHeader ownerName="VIRA ERP" current="erp" theme={theme} onToggleTheme={toggleTheme} />
+      <MobileTopHeader ownerName="VIRA System" current="system" theme={theme} onToggleTheme={toggleTheme} />
       <ViraNavbar
         variant={activeConfig?.active_navbar || "nav-liquid-mercury-foil"}
-        current="erp"
+        current="system"
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
       <div style={{ maxWidth: 1260, margin: "0 auto", padding: "1.5rem 1.25rem", display: "flex", gap: "1.5rem", alignItems: "flex-start" }}>
-        {/* Sculpted ERP Sidebar (Desktop/Tablet) */}
+        {/* Sculpted System Sidebar (Desktop/Tablet) */}
         <aside
           className="vira-desktop-only"
           style={{
-            width: 240,
+            width: 246,
             flexShrink: 0,
             background: t.surface,
             border: `1px solid ${t.border}`,
@@ -197,7 +246,7 @@ export default function ErpConsole({
           <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 12 }}>
             <ViraMark size={22} theme={theme} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA ERP</div>
+              <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA SYSTEM</div>
               <div style={{ fontSize: "0.7rem", color: "#A88444", fontWeight: 700 }}>{aal} MFA ✓</div>
             </div>
           </div>
@@ -245,9 +294,8 @@ export default function ErpConsole({
           </div>
         </aside>
 
-        {/* Main ERP Content */}
+        {/* Main System Content */}
         <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1.25rem" }}>
-          {/* Mobile Tab Pills */}
           <div className="vira-mobile-only" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
             {sidebarItems.map((item) => {
               const active = tab === item.id;
@@ -430,16 +478,174 @@ export default function ErpConsole({
             </section>
           )}
 
-          {/* ACCOUNT PROFILE (Inside ERP Sidebar — never auto signs out) */}
+          {/* FULL SECTION 05 SETTINGS INSIDE SYSTEM */}
+          {tab === "settings" && (
+            <section style={{ display: "grid", gap: "1.25rem" }}>
+              <div>
+                <h1 style={{ margin: 0, fontSize: "1.5rem" }}>System Settings &amp; Controls</h1>
+                <p style={{ margin: "0.25rem 0 0", fontSize: "0.86rem", color: t.muted }}>
+                  All 10 control groups from Section 05 of your VIRA Plan.
+                </p>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
+                {/* 1. Account & Appearance */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>01 · ACCOUNT &amp; APPEARANCE</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Display Name
+                    <input value={settings.displayName} onChange={(e) => setSettings({ ...settings, displayName: e.target.value })} style={inputStyle} />
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Headline
+                    <input value={settings.headline} onChange={(e) => setSettings({ ...settings, headline: e.target.value })} style={inputStyle} />
+                  </label>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}>
+                    <span style={{ fontSize: "0.82rem" }}>Theme Mode</span>
+                    <ThemeToggle theme={theme} onToggle={toggleTheme} />
+                  </div>
+                </div>
+
+                {/* 2. Locale & Availability */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>02 · LOCALE &amp; AVAILABILITY</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Language
+                    <select value={settings.language} onChange={(e) => setSettings({ ...settings, language: e.target.value })} style={inputStyle}>
+                      <option>English</option>
+                      <option>French</option>
+                    </select>
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Time Zone
+                    <input value={settings.timezone} onChange={(e) => setSettings({ ...settings, timezone: e.target.value })} style={inputStyle} />
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Availability Status
+                    <input value={settings.availability} onChange={(e) => setSettings({ ...settings, availability: e.target.value })} style={inputStyle} />
+                  </label>
+                </div>
+
+                {/* 3. Privacy & Portfolio */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>03 · PRIVACY &amp; PORTFOLIO</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Default Site Audience
+                    <select value={settings.portfolioVisibility} onChange={(e) => setSettings({ ...settings, portfolioVisibility: e.target.value })} style={inputStyle}>
+                      <option>Public</option>
+                      <option>Private Draft</option>
+                      <option>Password Protected</option>
+                    </select>
+                  </label>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.searchIndexing} onChange={(e) => setSettings({ ...settings, searchIndexing: e.target.checked })} />
+                    Allow search engine indexing
+                  </label>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.passwordProtectedCases} onChange={(e) => setSettings({ ...settings, passwordProtectedCases: e.target.checked })} />
+                    Require password on private case studies
+                  </label>
+                </div>
+
+                {/* 4. Motion & Accessibility */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>04 · MOTION &amp; ACCESSIBILITY</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Motion Intensity
+                    <select value={settings.motionIntensity} onChange={(e) => setSettings({ ...settings, motionIntensity: e.target.value })} style={inputStyle}>
+                      <option>Full (5s Reveal)</option>
+                      <option>Reduced</option>
+                      <option>Static (Zero Motion)</option>
+                    </select>
+                  </label>
+                  <p style={{ margin: 0, fontSize: "0.8rem", color: t.muted }}>
+                    WCAG 2.2 AA &amp; prefers-reduced-motion respected automatically.
+                  </p>
+                </div>
+
+                {/* 5. Security & MFA */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>05 · SECURITY &amp; MFA</strong>
+                  <div style={{ fontSize: "0.84rem" }}>Assurance Level: <strong>{aal}</strong></div>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <ViraButton variant="btn-editorial-outline" theme={theme} href="/login">Manage MFA / Sessions</ViraButton>
+                    <ViraButton variant="btn-pill-elevated" theme={theme} onClick={handleSignOut}>Sign Out</ViraButton>
+                  </div>
+                </div>
+
+                {/* 6. Notifications */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>06 · NOTIFICATIONS</strong>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.emailAlerts} onChange={(e) => setSettings({ ...settings, emailAlerts: e.target.checked })} />
+                    Transactional &amp; Security Alerts
+                  </label>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.enquiryAlerts} onChange={(e) => setSettings({ ...settings, enquiryAlerts: e.target.checked })} />
+                    Hire Me &amp; Client Enquiry Alerts
+                  </label>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.marketingOptIn} onChange={(e) => setSettings({ ...settings, marketingOptIn: e.target.checked })} />
+                    Product &amp; Release Updates
+                  </label>
+                </div>
+
+                {/* 7. AI & Career */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>07 · AI &amp; CAREER PREFERENCES</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Assistant Mode (Phase 5)
+                    <select value={settings.aiMode} onChange={(e) => setSettings({ ...settings, aiMode: e.target.value })} style={inputStyle}>
+                      <option>Portfolio Assistant Only</option>
+                      <option>Assisted Application</option>
+                      <option>Proactive Career Agent</option>
+                    </select>
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Tone
+                    <input value={settings.aiTone} onChange={(e) => setSettings({ ...settings, aiTone: e.target.value })} style={inputStyle} />
+                  </label>
+                </div>
+
+                {/* 8. Recruitment & Integrations */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>08 · RECRUITMENT &amp; INTEGRATIONS</strong>
+                  <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.84rem" }}>
+                    <input type="checkbox" checked={settings.recruitmentOptIn} onChange={(e) => setSettings({ ...settings, recruitmentOptIn: e.target.checked })} />
+                    Opt-in to Talent Directory (Phase 6)
+                  </label>
+                  <div style={{ fontSize: "0.8rem", color: t.muted }}>
+                    Connected: GitHub (`samgenerals10`) · Supabase (`vira-prod`) · Vercel (`vira`)
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <ViraButton
+                  variant="btn-magnetic-primary"
+                  theme={theme}
+                  onClick={() => setMsg("System Settings saved for this session.")}
+                >
+                  Save Settings
+                </ViraButton>
+              </div>
+            </section>
+          )}
+
+          {/* ACCOUNT PROFILE */}
           {tab === "account" && (
             <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
               <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Founder Account Profile</h2>
               <div style={{ fontSize: "0.92rem" }}><strong>Email:</strong> {founderEmail}</div>
+              <div style={{ fontSize: "0.92rem" }}><strong>User ID:</strong> <code>{founderId}</code></div>
               <div style={{ fontSize: "0.92rem" }}><strong>MFA Level:</strong> <span style={{ color: "#A88444", fontWeight: 700 }}>{aal}</span></div>
               <div style={{ fontSize: "0.92rem" }}><strong>Role:</strong> Founder (Global Administrator)</div>
-              <div style={{ display: "flex", gap: 10, marginTop: 6 }}>
-                <ViraButton variant="btn-editorial-outline" theme={theme} href="/settings">
-                  Open Settings &amp; Session
+              <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap" }}>
+                <ViraButton variant="btn-editorial-outline" theme={theme} onClick={() => setTab("settings")}>
+                  Open System Settings
+                </ViraButton>
+                <ViraButton variant="btn-pill-elevated" theme={theme} onClick={handleSignOut}>
+                  Sign Out
                 </ViraButton>
               </div>
             </section>
@@ -448,8 +654,8 @@ export default function ErpConsole({
       </div>
 
       <SculptedBottomNav
-        items={["Catalogue", "Features", "Bench", "Account"]}
-        activeItem={tab === "catalogue" ? "Catalogue" : tab === "features" ? "Features" : tab === "bench" ? "Bench" : "Account"}
+        items={["Catalogue", "Features", "Settings", "Account"]}
+        activeItem={tab === "catalogue" ? "Catalogue" : tab === "features" ? "Features" : tab === "settings" ? "Settings" : "Account"}
         onSelect={(item) => setTab(item.toLowerCase())}
         onOrbClick={toggleTheme}
         theme={theme}
