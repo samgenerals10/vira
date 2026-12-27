@@ -15,6 +15,7 @@ import {
   ServicesGrid,
   PostFeed,
   ViraButton,
+  AssistantWidget,
 } from "@vira/ui";
 
 const FALLBACK_PROJECTS = [
@@ -263,6 +264,7 @@ export default function PortfolioClient({
         onOrbClick={toggleTheme}
         theme={theme}
       />
+      <AssistantWidget ownerName={initialProfile?.owner_name || "Samuel Adjetey Mensah"} slug="flagship" theme={theme} />
     </div>
   );
 }

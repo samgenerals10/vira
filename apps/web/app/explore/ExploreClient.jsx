@@ -46,8 +46,14 @@ export default function ExploreClient({ initialPlans = [], initialPortfolios = [
             <Link href="/onboarding" className="vira-knob-btn" style={{ padding: "11px 22px", borderRadius: 999, textDecoration: "none", fontWeight: 700, fontSize: "0.9rem" }}>
               Claim Your Portfolio URL →
             </Link>
-            <ViraButton variant="btn-editorial-outline" theme="black" href="/">
-              View Flagship Example
+            <ViraButton variant="btn-editorial-outline" theme="black" href="/directory">
+              Talent Directory
+            </ViraButton>
+            <ViraButton variant="btn-editorial-outline" theme="black" href="/verify">
+              Trust Ledger
+            </ViraButton>
+            <ViraButton variant="btn-editorial-outline" theme="black" href="/workspace">
+              Member Workspace
             </ViraButton>
           </div>
         </section>

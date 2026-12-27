@@ -15,6 +15,7 @@ export {
 } from "./Sections";
 export { ViraLoader } from "./Loaders";
 export { CataloguePreviewCard } from "./CataloguePreviewCard";
+export { AssistantWidget } from "./AssistantWidget";
 
 export const COMPONENT_CATALOGUE_SEED = [
   { component_key: "nav-notched-folder", family: "navbar", variant_key: "nav-notched-folder", semver: "1.0.0", status: "Active" },
