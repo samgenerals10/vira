@@ -7,6 +7,8 @@ const ActiveDesignSchema = z.object({
   active_loader: z.string().min(1).optional(),
   active_button: z.string().min(1).optional(),
   active_theme: z.enum(["white", "black"]).optional(),
+  active_effect: z.string().min(1).optional(),
+  settings: z.record(z.any()).optional(),
 });
 
 /**

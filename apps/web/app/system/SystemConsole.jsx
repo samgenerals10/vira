@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { VIRA_THEMES } from "@vira/core";
+import { VIRA_PORTFOLIO_EFFECTS } from "@vira/animation";
 import {
   MobileTopHeader,
   ViraNavbar,
@@ -32,6 +33,7 @@ export default function SystemConsole({
   initialTenants,
   initialCatalogue,
   initialAudits,
+  initialInquiries = [],
   initialConfig,
 }) {
   const router = useRouter();
@@ -77,7 +79,31 @@ export default function SystemConsole({
     aiMode: "Portfolio Assistant Only",
     aiTone: "Executive & Concise",
     recruitmentOptIn: false,
+    ...(initialConfig?.settings || {}),
   });
+  const [activeEffect, setActiveEffect] = useState(initialConfig?.active_effect || "effect-none");
+
+  async function saveAllSettings() {
+    setMsg("Saving System Settings & active effect...");
+    try {
+      const res = await fetch("/api/erp/active-design", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          active_theme: theme,
+          active_effect: activeEffect,
+          settings,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) return setMsg(`Error: ${data.error}`);
+      setActiveConfig(data.config);
+      setMsg("System Settings & Portfolio Effect saved to Supabase!");
+      router.refresh();
+    } catch (err) {
+      setMsg(`Network error: ${err.message}`);
+    }
+  }
 
   function playTestSound() {
     if (settings.notificationSound === "Silent" || typeof window === "undefined") return;
@@ -231,6 +257,7 @@ export default function SystemConsole({
 
   const sidebarItems = [
     { id: "catalogue", label: "Design Catalogue" },
+    { id: "inquiries", label: `Inquiries (${initialInquiries.length})` },
     { id: "features", label: "Feature Lifecycle" },
     { id: "tenants", label: "Users & Tenants" },
     { id: "audits", label: "Audit Log" },
@@ -747,6 +774,14 @@ export default function SystemConsole({
                       <option>24 hours</option>
                     </select>
                   </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Portfolio Effect (10 Effects · Reduced-Motion Safe)
+                    <select value={activeEffect} onChange={(e) => setActiveEffect(e.target.value)} style={inputStyle}>
+                      {VIRA_PORTFOLIO_EFFECTS.map((ef) => (
+                        <option key={ef.key} value={ef.key}>{ef.label}</option>
+                      ))}
+                    </select>
+                  </label>
                   <ViraButton variant="btn-editorial-outline" theme={theme} onClick={handleExportJson}>
                     Export System Snapshot (JSON)
                   </ViraButton>
@@ -757,11 +792,33 @@ export default function SystemConsole({
                 <ViraButton
                   variant="btn-magnetic-primary"
                   theme={theme}
-                  onClick={() => setMsg("System Settings saved for this session.")}
+                  onClick={saveAllSettings}
                 >
                   Save Settings
                 </ViraButton>
               </div>
+            </section>
+          )}
+
+          {/* INCOMING HIRE ME / COMMISSION INQUIRIES */}
+          {tab === "inquiries" && (
+            <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
+              <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Commission &amp; Hire Me Inquiries ({initialInquiries.length})</h2>
+              {initialInquiries.length === 0 ? (
+                <p style={{ color: t.muted, fontSize: "0.9rem", margin: 0 }}>No inquiries received yet.</p>
+              ) : (
+                <div style={{ display: "grid", gap: 10 }}>
+                  {initialInquiries.map((inq) => (
+                    <article key={inq.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+                        <strong>{inq.sender_name} · <span style={{ color: "#6D4AFF" }}>{inq.scope}</span></strong>
+                        <span style={{ fontSize: "0.78rem", color: t.muted }}>{inq.sender_email}</span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: "0.86rem", color: t.muted, lineHeight: 1.5 }}>{inq.message}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
             </section>
           )}
 

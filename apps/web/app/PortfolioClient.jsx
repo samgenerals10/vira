@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
+import { ViraEffectLayer } from "@vira/animation";
 import {
   MobileTopHeader,
   ViraNavbar,
@@ -9,6 +10,9 @@ import {
   EditorialBanner,
   CapabilitiesGrid,
   ProjectCarousel,
+  ExperienceTimeline,
+  EducationCredibilityGrid,
+  ServicesGrid,
   PostFeed,
   ViraButton,
 } from "@vira/ui";
@@ -57,7 +61,14 @@ const FALLBACK_DISPATCHES = [
   },
 ];
 
-export default function PortfolioClient({ initialConfig, initialProfile, initialProjects, initialDispatches }) {
+export default function PortfolioClient({
+  initialConfig,
+  initialProfile,
+  initialProjects,
+  initialDispatches,
+  initialExperiences = [],
+  initialCredentials = [],
+}) {
   const [theme, setTheme] = useState(initialConfig?.active_theme || "white");
   const [bottomTab, setBottomTab] = useState("Home");
   const [hireOpen, setHireOpen] = useState(false);
@@ -122,6 +133,7 @@ export default function PortfolioClient({ initialConfig, initialProfile, initial
 
   return (
     <div className="vira-page-pad" style={{ minHeight: "100vh", background: t.bg, color: t.text, transition: "background 200ms ease, color 200ms ease" }}>
+      <ViraEffectLayer effectKey={initialConfig?.active_effect || "effect-none"} active={true} />
       <MobileTopHeader
         ownerName={initialProfile?.owner_name || "Samuel Adjetey Mensah"}
         current="portfolio"
@@ -224,6 +236,15 @@ export default function PortfolioClient({ initialConfig, initialProfile, initial
 
         <CapabilitiesGrid theme={theme} />
         <ProjectCarousel projects={projects} theme={theme} />
+        <ExperienceTimeline experiences={initialExperiences} theme={theme} />
+        <EducationCredibilityGrid credentials={initialCredentials} theme={theme} />
+        <ServicesGrid
+          theme={theme}
+          onSelectService={(scope) => {
+            setInquiry((prev) => ({ ...prev, scope }));
+            setHireOpen(true);
+          }}
+        />
         <PostFeed posts={posts} theme={theme} />
 
         <footer style={{ borderTop: `1px solid ${t.border}`, paddingTop: "1.25rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted }}>

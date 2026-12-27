@@ -290,3 +290,144 @@ export function PostFeed({ posts = [], theme = "white" }) {
     </section>
   );
 }
+
+/**
+ * Experience Timeline — Chronological verified career milestones.
+ */
+export function ExperienceTimeline({ experiences = [], theme = "white" }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  if (!experiences.length) return null;
+
+  return (
+    <section aria-label="Experience Timeline">
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", color: "#6D4AFF", marginBottom: 4 }}>
+          CAREER LEDGER // 02
+        </div>
+        <h2 style={{ color: t.text, fontSize: "1.3rem", margin: 0, fontWeight: 700 }}>Experience Timeline</h2>
+      </div>
+      <div style={{ display: "grid", gap: 12 }}>
+        {experiences.map((exp, idx) => (
+          <article
+            key={exp.id || idx}
+            className="vira-hover-item"
+            style={{
+              background: t.surface,
+              border: `1px solid ${t.border}`,
+              borderLeft: "3px solid #6D4AFF",
+              borderRadius: 16,
+              padding: "1.1rem 1.35rem",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              gap: 16,
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ flex: "1 1 320px" }}>
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6D4AFF" }}>{exp.organisation}</div>
+              <h3 style={{ margin: "0.25rem 0", fontSize: "1rem", color: t.text, fontWeight: 700 }}>{exp.role}</h3>
+              <p style={{ margin: 0, fontSize: "0.85rem", color: t.muted, lineHeight: 1.5 }}>{exp.summary}</p>
+            </div>
+            <span style={{ fontSize: "0.78rem", fontWeight: 600, color: t.muted, whiteSpace: "nowrap" }}>{exp.period}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Education & Credibility — Verified institutional & peer credentials.
+ */
+export function EducationCredibilityGrid({ credentials = [], theme = "white" }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  const isBlack = t.mode === "black";
+  if (!credentials.length) return null;
+
+  return (
+    <section aria-label="Education & Credibility">
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", color: "#6D4AFF", marginBottom: 4 }}>
+          ATTESTATIONS // 03
+        </div>
+        <h2 style={{ color: t.text, fontSize: "1.3rem", margin: 0, fontWeight: 700 }}>Education &amp; Credibility</h2>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+        {credentials.map((c, idx) => (
+          <article
+            key={c.id || idx}
+            className="vira-hover-item"
+            style={{
+              background: t.surface,
+              border: `1px solid ${t.border}`,
+              borderRadius: 16,
+              padding: "1.1rem 1.25rem",
+              display: "grid",
+              gap: 6,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.72rem", fontWeight: 700, color: t.muted }}>{c.issuer} · {c.year}</span>
+              <span style={{ fontSize: "0.68rem", fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: isBlack ? "#1E1C2E" : "#EDE9FE", color: "#6D4AFF" }}>
+                {c.badge || "VERIFIED"}
+              </span>
+            </div>
+            <h3 style={{ margin: 0, fontSize: "0.95rem", color: t.text, fontWeight: 700 }}>{c.title}</h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Services & Advisory Offerings — Direct Hire Me triggers.
+ */
+export function ServicesGrid({ onSelectService, theme = "white" }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  const services = [
+    { scope: "Advisory / Architecture", title: "Systems & Cloud Architecture", desc: "Distributed consensus, multi-tenant RLS, and resilience audits." },
+    { scope: "Full-Stack Engineering", title: "Product & Platform Build", desc: "End-to-end Next.js, Supabase, and edge-native SaaS delivery." },
+    { scope: "Speaking / Teaching", title: "Engineering Workshops & Talks", desc: "Hands-on curricula for teams and technical fellowships." },
+  ];
+
+  return (
+    <section aria-label="Services & Advisory">
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", color: "#6D4AFF", marginBottom: 4 }}>
+          ENGAGEMENTS // 04
+        </div>
+        <h2 style={{ color: t.text, fontSize: "1.3rem", margin: 0, fontWeight: 700 }}>Services &amp; Advisory</h2>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 14 }}>
+        {services.map((svc) => (
+          <article
+            key={svc.title}
+            className="vira-hover-item"
+            style={{
+              background: t.surface,
+              border: `1px solid ${t.border}`,
+              borderRadius: 18,
+              padding: "1.2rem 1.35rem",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 14,
+            }}
+          >
+            <div>
+              <h3 style={{ margin: "0 0 0.4rem", fontSize: "1rem", color: t.text, fontWeight: 700 }}>{svc.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.85rem", color: t.muted, lineHeight: 1.5 }}>{svc.desc}</p>
+            </div>
+            <div>
+              <ViraButton variant="btn-editorial-outline" theme={theme} onClick={() => onSelectService?.(svc.scope)}>
+                Inquire →
+              </ViraButton>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
