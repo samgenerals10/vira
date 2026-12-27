@@ -205,8 +205,11 @@ export function ViraNavbar({
           }}
         >
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <ViraMark size={24} theme={theme} />
-            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.1em", fontSize: "0.9rem" }}>VIRA</span>
+            <ViraMark size={26} theme={theme} animated loop />
+            <div style={{ lineHeight: 1.15 }}>
+              <div style={{ fontWeight: 800, color: t.text, letterSpacing: "0.1em", fontSize: "0.9rem" }}>VIRA</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em" }}>Visibility, Identity, Résumé &amp; Achievements</div>
+            </div>
           </a>
 
           <nav style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -258,8 +261,11 @@ export function ViraNavbar({
           }}
         >
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <ViraMark size={24} theme={theme} />
-            <span style={{ fontWeight: 800, color: t.text }}>VIRA</span>
+            <ViraMark size={24} theme={theme} animated loop />
+            <div style={{ lineHeight: 1.15 }}>
+              <div style={{ fontWeight: 800, color: t.text }}>VIRA</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+            </div>
           </a>
           <nav style={{ display: "flex", gap: 8 }}>
             {SURFACES.map((s) => {
@@ -297,9 +303,12 @@ export function ViraNavbar({
         <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
             <span style={{ padding: 6, borderRadius: "50%", border: "1px dashed #C5A46D" }}>
-              <ViraMark size={20} theme={theme} />
+              <ViraMark size={20} theme={theme} animated loop />
             </span>
-            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA</span>
+            <div style={{ lineHeight: 1.15 }}>
+              <div style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+            </div>
           </a>
           <nav style={{ display: "flex", alignItems: "center", gap: 22 }}>
             {SURFACES.map((s) => {
@@ -336,8 +345,11 @@ export function ViraNavbar({
       <div className="vira-desktop-only" style={{ padding: "12px 24px", background: t.bg, borderBottom: `1px solid ${t.border}` }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <ViraMark size={24} theme={theme} />
-            <span style={{ fontWeight: 800, color: t.text }}>VIRA</span>
+            <ViraMark size={24} theme={theme} animated loop />
+            <div style={{ lineHeight: 1.15 }}>
+              <div style={{ fontWeight: 800, color: t.text }}>VIRA</div>
+              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+            </div>
           </a>
           <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4 }}>
             {SURFACES.map((s) => {
@@ -373,8 +385,11 @@ export function ViraNavbar({
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <ViraMark size={24} theme="white" />
-            <span style={{ fontWeight: 800, color: "#0A0A0A", letterSpacing: "0.08em" }}>VIRA</span>
+            <ViraMark size={24} theme="white" animated loop />
+            <div style={{ lineHeight: 1.15 }}>
+              <div style={{ fontWeight: 800, color: "#0A0A0A", letterSpacing: "0.08em" }}>VIRA</div>
+              <div style={{ fontSize: "0.62rem", color: "#2A2419" }}>Visibility, Identity, Résumé &amp; Achievements</div>
+            </div>
           </a>
           {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
         </div>

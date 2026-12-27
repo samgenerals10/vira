@@ -48,17 +48,29 @@ export default function SystemConsole({
   const [busyKey, setBusyKey] = useState(null);
   const [healthResult, setHealthResult] = useState(null);
 
-  // Section 05 Comprehensive Settings State
+  // Section 05 + Founder Customisation Settings State
   const [settings, setSettings] = useState({
     displayName: "Samuel Adjetey Mensah",
     headline: "Engineer · Educator · Innovator",
+    accentColor: "#C5A46D",
+    backgroundColor: theme === "white" ? "#FFFFFF" : "#0A0A0A",
+    notificationSound: "Champagne Chime",
+    soundVolume: 70,
+    fontPairing: "Editorial Serif + Sans",
+    layoutDensity: "Comfortable",
+    cornerStyle: "Sculpted (24px)",
+    customDomain: "samuelmensah.com",
+    canonicalRedirect: true,
+    sessionTimeout: "1 hour",
+    requireMfaExport: true,
+    retentionWindow: "7 years (Compliance)",
     language: "English",
     timezone: "Africa/Accra (GMT+0)",
     availability: "Open for Principal Advisory & Projects",
     portfolioVisibility: "Public",
     searchIndexing: true,
     passwordProtectedCases: false,
-    motionIntensity: "Full (5s Reveal)",
+    motionIntensity: "Full (5s Loop)",
     emailAlerts: true,
     enquiryAlerts: true,
     marketingOptIn: false,
@@ -66,6 +78,37 @@ export default function SystemConsole({
     aiTone: "Executive & Concise",
     recruitmentOptIn: false,
   });
+
+  function playTestSound() {
+    if (settings.notificationSound === "Silent" || typeof window === "undefined") return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(settings.notificationSound === "Champagne Chime" ? 880 : 520, ctx.currentTime);
+      gain.gain.setValueAtTime((settings.soundVolume / 100) * 0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.36);
+      setMsg(`Played "${settings.notificationSound}" at ${settings.soundVolume}% volume.`);
+    } catch {
+      setMsg("Audio preview unavailable in this browser.");
+    }
+  }
+
+  function handleExportJson() {
+    const blob = new Blob([JSON.stringify({ founderEmail, settings, activeConfig }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "vira-system-snapshot.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setMsg("Exported vira-system-snapshot.json.");
+  }
 
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
 
@@ -617,6 +660,90 @@ export default function SystemConsole({
                   <div style={{ fontSize: "0.8rem", color: t.muted }}>
                     Connected: GitHub (`samgenerals10`) · Supabase (`vira-prod`) · Vercel (`vira`)
                   </div>
+                </div>
+
+                {/* 9. Accent & Background Colours */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>09 · ACCENT &amp; BACKGROUND COLOURS</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Accent Colour ({settings.accentColor})
+                    <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6 }}>
+                      <input type="color" value={settings.accentColor} onChange={(e) => setSettings({ ...settings, accentColor: e.target.value })} />
+                      {["#C5A46D", "#A8A8A8", "#B87333", "#171717"].map((c) => (
+                        <button key={c} type="button" onClick={() => setSettings({ ...settings, accentColor: c })} style={{ width: 24, height: 24, borderRadius: "50%", background: c, border: "1px solid #888", cursor: "pointer" }} aria-label={`Accent ${c}`} />
+                      ))}
+                    </div>
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Background Colour ({settings.backgroundColor})
+                    <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6 }}>
+                      <input type="color" value={settings.backgroundColor} onChange={(e) => setSettings({ ...settings, backgroundColor: e.target.value })} />
+                      {["#FFFFFF", "#F5F3EF", "#0A0A0A", "#141414"].map((c) => (
+                        <button key={c} type="button" onClick={() => setSettings({ ...settings, backgroundColor: c })} style={{ width: 24, height: 24, borderRadius: "50%", background: c, border: "1px solid #888", cursor: "pointer" }} aria-label={`Background ${c}`} />
+                      ))}
+                    </div>
+                  </label>
+                </div>
+
+                {/* 10. Notification Sounds */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>10 · NOTIFICATION SOUNDS</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Sound Profile
+                    <select value={settings.notificationSound} onChange={(e) => setSettings({ ...settings, notificationSound: e.target.value })} style={inputStyle}>
+                      <option>Champagne Chime</option>
+                      <option>Subtle Pulse</option>
+                      <option>Silent</option>
+                    </select>
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Volume ({settings.soundVolume}%)
+                    <input type="range" min="0" max="100" value={settings.soundVolume} onChange={(e) => setSettings({ ...settings, soundVolume: Number(e.target.value) })} style={{ width: "100%", marginTop: 6 }} />
+                  </label>
+                  <ViraButton variant="btn-editorial-outline" theme={theme} onClick={playTestSound}>
+                    Test Notification Sound
+                  </ViraButton>
+                </div>
+
+                {/* 11. Typography & Layout Density */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>11 · TYPOGRAPHY &amp; LAYOUT DENSITY</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Font Pairing
+                    <select value={settings.fontPairing} onChange={(e) => setSettings({ ...settings, fontPairing: e.target.value })} style={inputStyle}>
+                      <option>Editorial Serif + Sans</option>
+                      <option>Swiss Geometric</option>
+                      <option>Monospace Technical</option>
+                    </select>
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Density &amp; Corner Style
+                    <select value={settings.cornerStyle} onChange={(e) => setSettings({ ...settings, cornerStyle: e.target.value })} style={inputStyle}>
+                      <option>Sculpted (24px)</option>
+                      <option>Sharp Architectural (6px)</option>
+                      <option>Pill Capsule (999px)</option>
+                    </select>
+                  </label>
+                </div>
+
+                {/* 12. Custom Domain, Security Policy & Backup Export */}
+                <div style={settingCard}>
+                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>12 · DOMAIN, POLICY &amp; BACKUP EXPORT</strong>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Primary Flagship Domain
+                    <input value={settings.customDomain} onChange={(e) => setSettings({ ...settings, customDomain: e.target.value })} style={inputStyle} />
+                  </label>
+                  <label style={{ fontSize: "0.82rem" }}>
+                    Session Idle Timeout
+                    <select value={settings.sessionTimeout} onChange={(e) => setSettings({ ...settings, sessionTimeout: e.target.value })} style={inputStyle}>
+                      <option>15 minutes</option>
+                      <option>1 hour</option>
+                      <option>24 hours</option>
+                    </select>
+                  </label>
+                  <ViraButton variant="btn-editorial-outline" theme={theme} onClick={handleExportJson}>
+                    Export System Snapshot (JSON)
+                  </ViraButton>
                 </div>
               </div>
 

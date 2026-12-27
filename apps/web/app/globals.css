@@ -49,22 +49,24 @@
 
 .vira-anim-corner {
   stroke-dasharray: 100;
-  animation: viraCornerDraw 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: viraCornerDraw 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .vira-anim-frame {
   stroke-dasharray: 100;
-  animation: viraFrameDraw 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: viraFrameDraw 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .vira-anim-wordmark {
-  animation: viraWordmarkFade 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: viraWordmarkFade 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-.vira-logo-loop .vira-anim-corner,
-.vira-logo-loop .vira-anim-frame,
-.vira-logo-loop .vira-anim-wordmark {
-  animation-iteration-count: infinite;
+.vira-once .vira-anim-corner,
+.vira-once .vira-anim-frame,
+.vira-logo-once .vira-anim-corner,
+.vira-logo-once .vira-anim-frame,
+.vira-logo-once .vira-anim-wordmark {
+  animation-iteration-count: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
