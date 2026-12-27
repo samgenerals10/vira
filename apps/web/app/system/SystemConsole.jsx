@@ -271,22 +271,29 @@ export default function SystemConsole({
         onToggleTheme={toggleTheme}
       />
 
-      <div style={{ maxWidth: 1260, margin: "0 auto", padding: "1.5rem 1.25rem", display: "flex", gap: "1.5rem", alignItems: "flex-start" }}>
-        {/* Sculpted System Sidebar (Desktop/Tablet) */}
+      <div style={{ width: "100%", margin: 0, padding: "0.75rem 0 0 0", display: "flex", gap: "1.25rem", alignItems: "stretch", boxSizing: "border-box" }}>
+        {/* Sculpted System Sidebar (Desktop/Tablet) — flush to left edge */}
         <aside
           className="vira-desktop-only"
           style={{
-            width: 246,
+            width: 240,
             flexShrink: 0,
             background: t.surface,
-            border: `1px solid ${t.border}`,
-            borderRadius: 24,
-            padding: "1.25rem 0.75rem",
+            borderTop: `1px solid ${t.border}`,
+            borderRight: `1px solid ${t.border}`,
+            borderBottom: `1px solid ${t.border}`,
+            borderLeft: "none",
+            borderTopLeftRadius: 0,
+            borderBottomLeftRadius: 0,
+            borderTopRightRadius: 24,
+            borderBottomRightRadius: 24,
+            padding: "1.25rem 0.75rem 1.25rem 0",
             position: "sticky",
-            top: 84,
+            top: 76,
+            alignSelf: "flex-start",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 14px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 12 }}>
             <ViraMark size={22} theme={theme} />
             <div>
               <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA SYSTEM</div>
@@ -294,7 +301,7 @@ export default function SystemConsole({
             </div>
           </div>
 
-          <div style={{ display: "grid", gap: 6 }}>
+          <div style={{ display: "grid", gap: 8 }}>
             {sidebarItems.map((item) => {
               const active = tab === item.id;
               return (
@@ -302,10 +309,14 @@ export default function SystemConsole({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
+                  className={active ? "vira-knob-btn" : "vira-hover-item"}
                   style={{
                     textAlign: "left",
-                    padding: "10px 14px",
-                    borderRadius: 999,
+                    padding: "10px 16px",
+                    borderTopLeftRadius: 0,
+                    borderBottomLeftRadius: 0,
+                    borderTopRightRadius: 999,
+                    borderBottomRightRadius: 999,
                     border: "none",
                     background: active ? t.goldFoil : "transparent",
                     color: active ? "#0A0A0A" : t.text,
@@ -320,11 +331,18 @@ export default function SystemConsole({
             })}
             <a
               href="/studio"
+              className="vira-hover-item"
               style={{
                 textAlign: "left",
-                padding: "10px 14px",
-                borderRadius: 999,
-                border: `1px solid ${t.border}`,
+                padding: "10px 16px",
+                borderTopLeftRadius: 0,
+                borderBottomLeftRadius: 0,
+                borderTopRightRadius: 999,
+                borderBottomRightRadius: 999,
+                borderTop: `1px solid ${t.border}`,
+                borderRight: `1px solid ${t.border}`,
+                borderBottom: `1px solid ${t.border}`,
+                borderLeft: "none",
                 color: t.text,
                 fontWeight: 600,
                 fontSize: "0.86rem",
@@ -337,8 +355,8 @@ export default function SystemConsole({
           </div>
         </aside>
 
-        {/* Main System Content */}
-        <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1.25rem" }}>
+        {/* Main System Content — flush to right edge */}
+        <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1.25rem", paddingRight: 0, paddingBottom: "2rem" }}>
           <div className="vira-mobile-only" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
             {sidebarItems.map((item) => {
               const active = tab === item.id;
@@ -389,6 +407,7 @@ export default function SystemConsole({
                         key={fam}
                         type="button"
                         onClick={() => setFamilyFilter(fam)}
+                        className={act ? "vira-knob-btn" : "vira-hover-item"}
                         style={{
                           padding: "6px 14px",
                           borderRadius: 999,

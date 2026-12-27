@@ -1,4 +1,4 @@
-/* VIRA Responsive Visibility, Metallic Foil & 5s Logo Animation */
+/* VIRA Responsive Visibility, Tactile Knob Buttons, Animated Hover & 5s Logo Animation */
 .vira-mobile-only {
   display: block;
 }
@@ -16,9 +16,40 @@
   }
 }
 
-.vira-gold-foil {
-  background: linear-gradient(135deg, #f7e8c2 0%, #dfbf7a 26%, #c5a46d 52%, #f3e1ae 76%, #a88444 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px rgba(197, 164, 109, 0.28);
+/* Tactile raised button / knob look (outset shadow, no inset foil) */
+.vira-knob-btn {
+  background: #c5a46d;
+  color: #0a0a0a;
+  box-shadow: 0 4px 0 #967642, 0 8px 16px rgba(0, 0, 0, 0.16);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.vira-knob-btn:hover {
+  background: #d2b37c;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #967642, 0 12px 22px rgba(197, 164, 109, 0.32);
+}
+
+.vira-knob-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #967642, 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.vira-hover-item {
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.vira-hover-item:hover {
+  background-color: rgba(197, 164, 109, 0.16) !important;
+  border-color: #c5a46d !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(197, 164, 109, 0.18);
 }
 
 .vira-page-pad {

@@ -183,26 +183,24 @@ export function ViraNavbar({
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
   const isBlack = t.mode === "black";
 
-  // 1. Nano Banana: Liquid Mercury & Champagne Gold Foil Specular Pill
+  // 1. Nano Banana: Liquid Mercury & Champagne Gold Solid Pill
   if (variant === "nav-liquid-mercury-foil" || variant === "nav-liquid-glass") {
     return (
-      <div className="vira-desktop-only" style={{ padding: "14px 24px 6px", position: "sticky", top: 0, zIndex: 30 }}>
+      <div className="vira-desktop-only" style={{ padding: "10px 0 6px", position: "sticky", top: 0, zIndex: 30, width: "100%" }}>
         <div
           style={{
-            maxWidth: 1120,
-            margin: "0 auto",
-            padding: "10px 18px",
-            borderRadius: 999,
-            background: isBlack
-              ? "linear-gradient(180deg, rgba(36,36,36,0.88) 0%, rgba(16,16,16,0.92) 100%)"
-              : "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(244,240,232,0.92) 100%)",
-            backdropFilter: "blur(16px)",
-            border: "1px solid rgba(197, 164, 109, 0.55)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 32px rgba(0,0,0,0.14)",
+            width: "100%",
+            padding: "10px 24px",
+            borderRadius: 0,
+            background: isBlack ? "#121212" : "#FAF8F3",
+            borderTop: "1px solid rgba(197, 164, 109, 0.45)",
+            borderBottom: "1px solid rgba(197, 164, 109, 0.55)",
+            boxShadow: isBlack ? "0 8px 24px rgba(0,0,0,0.45)" : "0 8px 24px rgba(0,0,0,0.06)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: 16,
+            boxSizing: "border-box",
           }}
         >
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
@@ -213,22 +211,22 @@ export function ViraNavbar({
             </div>
           </a>
 
-          <nav style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <nav style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
                 <a
                   key={s.id}
                   href={s.href}
+                  className={active ? "vira-knob-btn" : "vira-hover-item"}
                   style={{
-                    padding: "7px 16px",
+                    padding: "7px 18px",
                     borderRadius: 999,
                     background: active ? t.goldFoil : "transparent",
                     color: active ? "#0A0A0A" : t.text,
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.84rem",
                     textDecoration: "none",
-                    boxShadow: active ? "inset 0 1px 0 rgba(255,255,255,0.5)" : "none",
                   }}
                 >
                   {s.label}
@@ -246,19 +244,19 @@ export function ViraNavbar({
   // 2. Nano Banana: 3D Layered Glass Deck
   if (variant === "nav-3d-glass-deck") {
     return (
-      <div className="vira-desktop-only" style={{ padding: "14px 24px 10px" }}>
+      <div className="vira-desktop-only" style={{ padding: "8px 0 10px", width: "100%" }}>
         <div
           style={{
-            maxWidth: 1120,
-            margin: "0 auto",
-            padding: "12px 22px",
-            borderRadius: 16,
+            width: "100%",
+            padding: "12px 24px",
             background: t.surface,
-            border: `1px solid ${t.border}`,
-            boxShadow: `6px 8px 0px ${isBlack ? "#2A2419" : "#DFBF7A"}`,
+            borderTop: `1px solid ${t.border}`,
+            borderBottom: `1px solid ${t.border}`,
+            boxShadow: `0 6px 0px ${isBlack ? "#2A2419" : "#DFBF7A"}`,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            boxSizing: "border-box",
           }}
         >
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
@@ -275,6 +273,7 @@ export function ViraNavbar({
                 <a
                   key={s.id}
                   href={s.href}
+                  className={active ? "vira-knob-btn" : "vira-hover-item"}
                   style={{
                     padding: "7px 14px",
                     borderRadius: 8,
@@ -300,8 +299,8 @@ export function ViraNavbar({
   // 3. Nano Banana / Stitch: Orbital Corner Arc
   if (variant === "nav-orbital-arc") {
     return (
-      <div className="vira-desktop-only" style={{ padding: "12px 24px", borderBottom: `1px solid ${t.border}`, background: t.surface }}>
-        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div className="vira-desktop-only" style={{ padding: "12px 24px", borderBottom: `1px solid ${t.border}`, background: t.surface, width: "100%", boxSizing: "border-box" }}>
+        <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
             <span style={{ padding: 6, borderRadius: "50%", border: "1px dashed #C5A46D" }}>
               <ViraMark size={20} theme={theme} animated loop />
@@ -311,24 +310,28 @@ export function ViraNavbar({
               <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
-          <nav style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <nav style={{ display: "flex", alignItems: "center", gap: 16 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
                 <a
                   key={s.id}
                   href={s.href}
+                  className={active ? "vira-knob-btn" : "vira-hover-item"}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    color: active ? "#A88444" : t.muted,
+                    padding: "6px 14px",
+                    borderRadius: 999,
+                    background: active ? t.goldFoil : "transparent",
+                    color: active ? "#0A0A0A" : t.muted,
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.85rem",
                     textDecoration: "none",
                   }}
                 >
-                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: active ? t.goldFoil : t.border }} />
+                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: active ? "#0A0A0A" : t.border }} />
                   {s.label}
                 </a>
               );
@@ -343,8 +346,8 @@ export function ViraNavbar({
   // 4. Pill-in-Pill
   if (variant === "nav-pill-in-pill") {
     return (
-      <div className="vira-desktop-only" style={{ padding: "12px 24px", background: t.bg, borderBottom: `1px solid ${t.border}` }}>
-        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div className="vira-desktop-only" style={{ padding: "12px 24px", background: t.bg, borderBottom: `1px solid ${t.border}`, width: "100%", boxSizing: "border-box" }}>
+        <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
@@ -352,13 +355,14 @@ export function ViraNavbar({
               <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
-          <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4 }}>
+          <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 6 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
                 <a
                   key={s.id}
                   href={s.href}
+                  className={active ? "vira-knob-btn" : "vira-hover-item"}
                   style={{
                     padding: "7px 16px",
                     borderRadius: 999,
@@ -380,10 +384,10 @@ export function ViraNavbar({
     );
   }
 
-  // 5. Default / Notched Folder Tab (with Champagne Gold Foil header)
+  // 5. Default / Notched Folder Tab (with solid Champagne Gold header)
   return (
-    <div className="vira-desktop-only" style={{ background: t.goldFoil, padding: "12px 24px 0" }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+    <div className="vira-desktop-only" style={{ background: t.goldFoil, padding: "12px 24px 0", width: "100%", boxSizing: "border-box" }}>
+      <div style={{ width: "100%" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme="white" animated loop />
@@ -401,6 +405,7 @@ export function ViraNavbar({
               <a
                 key={s.id}
                 href={s.href}
+                className={active ? "" : "vira-hover-item"}
                 style={{
                   padding: "10px 20px",
                   borderTopLeftRadius: 16,

@@ -71,7 +71,7 @@ export default function PortfolioClient({ initialConfig }) {
         onToggleTheme={toggleTheme}
       />
 
-      <main style={{ maxWidth: 1120, margin: "0 auto", padding: "1.75rem 1.25rem", display: "grid", gap: "2rem" }}>
+      <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "2rem", boxSizing: "border-box" }}>
         <EditorialBanner theme={theme} />
         <ProjectCarousel projects={FEATURED_PROJECTS} theme={theme} />
         <PostFeed posts={POST_FEED} theme={theme} />

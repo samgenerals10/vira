@@ -34,7 +34,7 @@ export default function StudioClient({ initialConfig }) {
       <MobileTopHeader ownerName="Portfolio Studio" current="system" theme={theme} onToggleTheme={toggleTheme} />
       <ViraNavbar variant={navVariant} current="system" theme={theme} onToggleTheme={toggleTheme} />
 
-      <main style={{ maxWidth: 1120, margin: "0 auto", padding: "1.75rem 1.25rem", display: "grid", gap: "1.5rem" }}>
+      <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "1.5rem", boxSizing: "border-box" }}>
         <section style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: 20, padding: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <div>
             <p style={{ color: "#A88444", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: 0 }}>

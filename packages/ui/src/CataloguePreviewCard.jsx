@@ -174,11 +174,12 @@ export function CataloguePreviewCard({
               type="button"
               disabled={isBusy}
               onClick={() => onApply(item)}
+              className={isApplied ? "vira-hover-item" : "vira-knob-btn"}
               style={{
                 flex: 1,
                 padding: "8px 10px",
                 borderRadius: 8,
-                border: "none",
+                border: isApplied ? `1px solid ${t.border}` : "none",
                 background: isApplied ? t.surfaceAlt : t.goldFoil,
                 color: isApplied ? t.text : "#0A0A0A",
                 fontSize: "0.8rem",
@@ -192,6 +193,7 @@ export function CataloguePreviewCard({
           ) : (
             <a
               href="/studio"
+              className="vira-hover-item"
               style={{
                 flex: 1,
                 textAlign: "center",
@@ -212,6 +214,7 @@ export function CataloguePreviewCard({
               type="button"
               disabled={isBusy}
               onClick={() => onToggleStatus(item)}
+              className="vira-hover-item"
               style={{
                 padding: "8px 12px",
                 borderRadius: 8,

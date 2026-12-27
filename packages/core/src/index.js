@@ -1,13 +1,10 @@
 /**
- * @vira/core — Shared White/Black themes & Metallic Champagne Gold Foil tokens
+ * @vira/core — Shared White/Black themes & Solid Champagne Gold tokens
  */
-export const CHAMPAGNE_GOLD_FOIL =
-  "linear-gradient(135deg, #F7E8C2 0%, #DFBF7A 26%, #C5A46D 52%, #F3E1AE 76%, #A88444 100%)";
-
 export const VIRA_BRAND_TOKENS = {
   obsidian: "#0A0A0A",
   champagneGold: "#C5A46D",
-  champagneFoil: CHAMPAGNE_GOLD_FOIL,
+  champagneShadow: "#967642",
   ivory: "#FFFFFF",
   silver: "#737373",
   charcoal: "#171717",
@@ -21,7 +18,8 @@ const WHITE_THEME = {
   text: "#0A0A0A",
   muted: "#5A564E",
   gold: "#C5A46D",
-  goldFoil: CHAMPAGNE_GOLD_FOIL,
+  goldFoil: "#C5A46D",
+  goldShadow: "#967642",
   goldText: "#0A0A0A",
   border: "#E3DDD2",
 };
@@ -34,7 +32,8 @@ const BLACK_THEME = {
   text: "#F5F3EF",
   muted: "#9A9A9A",
   gold: "#C5A46D",
-  goldFoil: CHAMPAGNE_GOLD_FOIL,
+  goldFoil: "#C5A46D",
+  goldShadow: "#8E6F3C",
   goldText: "#0A0A0A",
   border: "#2C2C2C",
 };
