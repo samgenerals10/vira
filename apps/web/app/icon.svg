@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0A0A0A"/>
+  <!-- Main Ivory Frame with gap for top-right corner -->
+  <path d="M35 12 H12 V52 H52 V29" stroke="#F5F3EF" stroke-width="5" stroke-linecap="square"/>
+  <!-- Champagne Gold Top-Right L-Corner -->
+  <path d="M39 12 H52 V25" stroke="#C5A46D" stroke-width="5.5" stroke-linecap="square"/>
+</svg>

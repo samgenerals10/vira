@@ -6,9 +6,8 @@ import { VIRA_THEMES } from "@vira/core";
 
 const SURFACES = [
   { id: "portfolio", label: "Portfolio", href: "/" },
-  { id: "studio", label: "Studio", href: "/studio" },
   { id: "erp", label: "ERP", href: "/erp" },
-  { id: "login", label: "Account", href: "/login" },
+  { id: "settings", label: "Settings", href: "/settings" },
 ];
 
 /**
@@ -261,7 +260,7 @@ export function ViraNavbar({
         >
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} />
-            <span style={{ fontWeight: 800, color: t.text }}>VIRA · DECK</span>
+            <span style={{ fontWeight: 800, color: t.text }}>VIRA</span>
           </a>
           <nav style={{ display: "flex", gap: 8 }}>
             {SURFACES.map((s) => {
@@ -301,7 +300,7 @@ export function ViraNavbar({
             <span style={{ padding: 6, borderRadius: "50%", border: "1px dashed #C5A46D" }}>
               <ViraMark size={20} theme={theme} />
             </span>
-            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA ORBIT</span>
+            <span style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA</span>
           </a>
           <nav style={{ display: "flex", alignItems: "center", gap: 22 }}>
             {SURFACES.map((s) => {

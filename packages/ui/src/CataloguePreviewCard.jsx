@@ -13,6 +13,7 @@ export function CataloguePreviewCard({
   item,
   theme = "white",
   isApplied = false,
+  isBusy = false,
   onApply,
   onToggleStatus,
 }) {
@@ -171,6 +172,7 @@ export function CataloguePreviewCard({
           {canApply && onApply ? (
             <button
               type="button"
+              disabled={isBusy}
               onClick={() => onApply(item)}
               style={{
                 flex: 1,
@@ -181,10 +183,11 @@ export function CataloguePreviewCard({
                 color: isApplied ? t.text : "#0A0A0A",
                 fontSize: "0.8rem",
                 fontWeight: 700,
-                cursor: "pointer",
+                cursor: isBusy ? "wait" : "pointer",
+                opacity: isBusy ? 0.65 : 1,
               }}
             >
-              {isApplied ? "Applied ✓" : "Apply to App"}
+              {isBusy ? "Applying..." : isApplied ? "Applied ✓" : "Apply to App"}
             </button>
           ) : (
             <a
@@ -207,6 +210,7 @@ export function CataloguePreviewCard({
           {onToggleStatus && (
             <button
               type="button"
+              disabled={isBusy}
               onClick={() => onToggleStatus(item)}
               style={{
                 padding: "8px 12px",
@@ -216,10 +220,11 @@ export function CataloguePreviewCard({
                 color: t.text,
                 fontSize: "0.8rem",
                 fontWeight: 600,
-                cursor: "pointer",
+                cursor: isBusy ? "wait" : "pointer",
+                opacity: isBusy ? 0.65 : 1,
               }}
             >
-              {isActive ? "Pause" : "Enable"}
+              {isBusy ? "..." : isActive ? "Pause" : "Enable"}
             </button>
           )}
         </div>

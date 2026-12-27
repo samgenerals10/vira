@@ -1,19 +1,19 @@
 "use client";
 
 import { VIRA_THEMES } from "@vira/core";
-import { ViraMark } from "./ViraMark";
+import { ViraAnimatedLogo } from "./ViraAnimatedLogo";
 
 /**
  * Multi-variant VIRA Loader primitives (honouring reduced-motion).
  */
-export function ViraLoader({ variant = "loader-vira-corner-5s", theme = "night", label = "Loading VIRA..." }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+export function ViraLoader({ variant = "loader-vira-corner-5s", theme = "white", label = "Loading VIRA..." }) {
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
 
   if (variant === "loader-hairline-progress") {
     return (
       <div role="status" aria-label={label} style={{ width: "100%", padding: "8px 0" }}>
-        <div style={{ height: 2, background: t.border, borderRadius: 2, overflow: "hidden" }}>
-          <div style={{ width: "62%", height: "100%", background: t.gold }} />
+        <div style={{ height: 3, background: t.border, borderRadius: 2, overflow: "hidden" }}>
+          <div style={{ width: "62%", height: "100%", background: t.goldFoil }} />
         </div>
       </div>
     );
@@ -31,6 +31,7 @@ export function ViraLoader({ variant = "loader-vira-corner-5s", theme = "night",
           border: `1px solid ${t.border}`,
           display: "grid",
           gap: 10,
+          width: "100%",
         }}
       >
         <div style={{ height: 14, width: "45%", borderRadius: 6, background: t.surfaceAlt }} />
@@ -40,19 +41,8 @@ export function ViraLoader({ variant = "loader-vira-corner-5s", theme = "night",
   }
 
   return (
-    <div
-      role="status"
-      aria-label={label}
-      style={{
-        display: "inline-flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 10,
-        padding: 16,
-      }}
-    >
-      <ViraMark size={38} theme={theme} />
-      <span style={{ fontSize: "0.75rem", letterSpacing: "0.24em", fontWeight: 700, color: t.text }}>VIRA</span>
+    <div role="status" aria-label={label} style={{ display: "inline-flex", justifyContent: "center", padding: 8 }}>
+      <ViraAnimatedLogo size={54} theme={theme} loop />
     </div>
   );
 }

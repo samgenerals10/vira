@@ -1,4 +1,4 @@
-/* VIRA Responsive Visibility & Metallic Foil Utilities */
+/* VIRA Responsive Visibility, Metallic Foil & 5s Logo Animation */
 .vira-mobile-only {
   display: block;
 }
@@ -28,5 +28,53 @@
 @media (min-width: 768px) {
   .vira-page-pad {
     padding-bottom: 48px;
+  }
+}
+
+/* 5-second Logo Reveal Sequence (matches VIRA Golden Logo Reveal Animation.gif) */
+@keyframes viraCornerDraw {
+  0%, 5% { stroke-dashoffset: 100; opacity: 0; }
+  20%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes viraFrameDraw {
+  0%, 20% { stroke-dashoffset: 100; opacity: 0; }
+  50%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes viraWordmarkFade {
+  0%, 48% { opacity: 0; transform: translateY(6px); filter: blur(3px); }
+  70%, 100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.vira-anim-corner {
+  stroke-dasharray: 100;
+  animation: viraCornerDraw 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vira-anim-frame {
+  stroke-dasharray: 100;
+  animation: viraFrameDraw 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vira-anim-wordmark {
+  animation: viraWordmarkFade 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vira-logo-loop .vira-anim-corner,
+.vira-logo-loop .vira-anim-frame,
+.vira-logo-loop .vira-anim-wordmark {
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vira-anim-corner,
+  .vira-anim-frame,
+  .vira-anim-wordmark {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

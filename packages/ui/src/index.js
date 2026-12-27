@@ -1,4 +1,5 @@
 export { ViraMark } from "./ViraMark";
+export { ViraAnimatedLogo } from "./ViraAnimatedLogo";
 export { ThemeToggle } from "./ThemeToggle";
 export { ViraButton } from "./Buttons";
 export { SurfaceSwitcherBar, MobileTopHeader, SculptedBottomNav, ViraNavbar } from "./Navbars";

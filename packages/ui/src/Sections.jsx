@@ -3,17 +3,19 @@
 import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
 import { ViraButton } from "./Buttons";
+import { ViraAnimatedLogo } from "./ViraAnimatedLogo";
 
 /**
  * Editorial Banner (Mobile-First -> Tablet -> Desktop).
+ * Displays VIRA, the abbreviation expansion paragraph, and primary actions.
  */
 export function EditorialBanner({
-  kicker = "ENGINEER · EDUCATOR · INNOVATOR",
-  headline = "Samuel Adjetey Mensah",
-  subtitle = "Your identity. Beyond a résumé. Architecting resilient enterprise systems and teaching the next generation of engineers.",
-  theme = "night",
+  kicker = "SAMUEL ADJETEY MENSAH · ENGINEER · EDUCATOR · INNOVATOR",
+  headline = "VIRA",
+  abbreviation = "Visibility, Identity, Résumé & Achievements — Your identity. Beyond a résumé. A living professional monograph and modular platform where verified work, credentials, and craft stay under your control.",
+  theme = "white",
 }) {
-  const t = VIRA_THEMES[theme] || VIRA_THEMES.night;
+  const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
   return (
     <section
       style={{
@@ -32,25 +34,32 @@ export function EditorialBanner({
           right: 0,
           width: 140,
           height: 4,
-          background: t.gold,
+          background: t.goldFoil,
         }}
       />
-      <p style={{ color: t.gold, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
-        {kicker}
-      </p>
-      <h1 style={{ color: t.text, fontSize: "clamp(1.75rem, 4vw, 3rem)", margin: "0 0 0.75rem", lineHeight: 1.12 }}>
-        {headline}
-      </h1>
-      <p style={{ color: t.muted, fontSize: "0.98rem", maxWidth: 640, margin: "0 0 1.5rem", lineHeight: 1.6 }}>
-        {subtitle}
-      </p>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <ViraButton variant="btn-magnetic-primary" theme={theme} href="#contact">
-          Commission / Hire Me →
-        </ViraButton>
-        <ViraButton variant="btn-editorial-outline" theme={theme} href="#resume">
-          Download Résumé
-        </ViraButton>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
+        <div style={{ flex: "1 1 360px" }}>
+          <p style={{ color: "#A88444", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
+            {kicker}
+          </p>
+          <h1 style={{ color: t.text, fontSize: "clamp(2rem, 4.5vw, 3.25rem)", margin: "0 0 0.75rem", lineHeight: 1.08, letterSpacing: "0.06em" }}>
+            {headline}
+          </h1>
+          <p style={{ color: t.muted, fontSize: "0.98rem", maxWidth: 620, margin: "0 0 1.5rem", lineHeight: 1.65 }}>
+            {abbreviation}
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <ViraButton variant="btn-magnetic-primary" theme={theme} href="#contact">
+              Commission / Hire Me →
+            </ViraButton>
+            <ViraButton variant="btn-editorial-outline" theme={theme} href="#resume">
+              Download Résumé
+            </ViraButton>
+          </div>
+        </div>
+        <div style={{ flexShrink: 0, padding: "0.5rem 1rem" }}>
+          <ViraAnimatedLogo size={96} theme={theme} />
+        </div>
       </div>
     </section>
   );
