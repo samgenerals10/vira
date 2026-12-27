@@ -172,9 +172,30 @@ export default function ErpConsole({
       {tab === "catalogue" && (
         <section style={{ background: "#171717", padding: "1.5rem", borderRadius: 12, border: "1px solid #2C2C2C" }}>
           <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Design &amp; Component Catalogue ({initialCatalogue.length})</h2>
-          <p style={{ color: "#858585" }}>
-            Registered Navbars, Loaders, Buttons, Sections &amp; Portfolio Effects appear here as we build Phase 2.
-          </p>
+          {initialCatalogue.length === 0 ? (
+            <p style={{ color: "#858585" }}>No components registered yet.</p>
+          ) : (
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+              <thead>
+                <tr style={{ borderBottom: "1px solid #2C2C2C", color: "#C5A46D", textAlign: "left" }}>
+                  <th style={{ padding: "8px 6px" }}>Component Key</th>
+                  <th style={{ padding: "8px 6px" }}>Family</th>
+                  <th style={{ padding: "8px 6px" }}>Version</th>
+                  <th style={{ padding: "8px 6px" }}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {initialCatalogue.map((c) => (
+                  <tr key={c.id || c.component_key} style={{ borderBottom: "1px solid #242424" }}>
+                    <td style={{ padding: "9px 6px", fontWeight: 600 }}>{c.component_key}</td>
+                    <td style={{ padding: "9px 6px", color: "#858585" }}>{c.family}</td>
+                    <td style={{ padding: "9px 6px", color: "#858585" }}>v{c.semver}</td>
+                    <td style={{ padding: "9px 6px", color: "#C5A46D" }}>{c.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </section>
       )}
 
