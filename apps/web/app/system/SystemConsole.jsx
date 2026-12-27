@@ -271,92 +271,79 @@ export default function SystemConsole({
         onToggleTheme={toggleTheme}
       />
 
-      <div style={{ width: "100%", margin: 0, padding: "0.75rem 0 0 0", display: "flex", gap: "1.25rem", alignItems: "stretch", boxSizing: "border-box" }}>
-        {/* Sculpted System Sidebar (Desktop/Tablet) — flush to left edge */}
+      <div style={{ width: "100%", margin: 0, padding: 0, display: "flex", gap: "1.5rem", alignItems: "stretch", minHeight: "calc(100vh - 68px)", boxSizing: "border-box" }}>
+        {/* Full-Height Edge-to-Edge System Sidebar (Subframe & Nano Banana Monochrome) */}
         <aside
           className="vira-desktop-only"
           style={{
-            width: 240,
+            width: 244,
             flexShrink: 0,
             background: t.surface,
-            borderTop: `1px solid ${t.border}`,
             borderRight: `1px solid ${t.border}`,
-            borderBottom: `1px solid ${t.border}`,
-            borderLeft: "none",
-            borderTopLeftRadius: 0,
-            borderBottomLeftRadius: 0,
-            borderTopRightRadius: 24,
-            borderBottomRightRadius: 24,
-            padding: "1.25rem 0.75rem 1.25rem 0",
-            position: "sticky",
-            top: 76,
-            alignSelf: "flex-start",
+            borderRadius: 0,
+            padding: "1.5rem 1rem",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 14px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 12 }}>
-            <ViraMark size={22} theme={theme} />
-            <div>
-              <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA SYSTEM</div>
-              <div style={{ fontSize: "0.7rem", color: "#A88444", fontWeight: 700 }}>{aal} MFA ✓</div>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 8px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 14 }}>
+              <ViraMark size={22} theme={theme} />
+              <div>
+                <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA SYSTEM</div>
+                <div style={{ fontSize: "0.7rem", color: t.pink || "#10B981", fontWeight: 700 }}>● LIVE NODE · {aal}</div>
+              </div>
             </div>
-          </div>
 
-          <div style={{ display: "grid", gap: 8 }}>
-            {sidebarItems.map((item) => {
-              const active = tab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTab(item.id)}
-                  className={active ? "vira-knob-btn" : "vira-hover-item"}
-                  style={{
-                    textAlign: "left",
-                    padding: "10px 16px",
-                    borderTopLeftRadius: 0,
-                    borderBottomLeftRadius: 0,
-                    borderTopRightRadius: 999,
-                    borderBottomRightRadius: 999,
-                    border: "none",
-                    background: active ? t.goldFoil : "transparent",
-                    color: active ? t.goldText : t.text,
-                    fontWeight: active ? 700 : 500,
-                    fontSize: "0.86rem",
-                    cursor: "pointer",
-                  }}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <a
-              href="/studio"
-              className="vira-hover-item"
-              style={{
-                textAlign: "left",
-                padding: "10px 16px",
-                borderTopLeftRadius: 0,
-                borderBottomLeftRadius: 0,
-                borderTopRightRadius: 999,
-                borderBottomRightRadius: 999,
-                borderTop: `1px solid ${t.border}`,
-                borderRight: `1px solid ${t.border}`,
-                borderBottom: `1px solid ${t.border}`,
-                borderLeft: "none",
-                color: t.text,
-                fontWeight: 600,
-                fontSize: "0.86rem",
-                textDecoration: "none",
-                marginTop: 6,
-              }}
-            >
-              Open Studio →
-            </a>
+            <div style={{ display: "grid", gap: 6 }}>
+              {sidebarItems.map((item) => {
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTab(item.id)}
+                    className={active ? "vira-knob-btn" : "vira-hover-item"}
+                    style={{
+                      textAlign: "left",
+                      padding: "10px 14px",
+                      borderRadius: 12,
+                      border: "none",
+                      background: active ? t.goldFoil : "transparent",
+                      color: active ? t.goldText : t.text,
+                      fontWeight: active ? 700 : 500,
+                      fontSize: "0.86rem",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              <a
+                href="/studio"
+                className="vira-hover-item"
+                style={{
+                  textAlign: "left",
+                  padding: "10px 14px",
+                  borderRadius: 12,
+                  border: `1px solid ${t.border}`,
+                  color: t.text,
+                  fontWeight: 600,
+                  fontSize: "0.86rem",
+                  textDecoration: "none",
+                  marginTop: 8,
+                }}
+              >
+                Open Studio →
+              </a>
+            </div>
           </div>
         </aside>
 
         {/* Main System Content — flush to right edge */}
-        <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1.25rem", paddingRight: 0, paddingBottom: "2rem" }}>
+        <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "1.25rem", padding: "1.5rem 24px 2rem 0", alignContent: "start" }}>
           <div className="vira-mobile-only" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
             {sidebarItems.map((item) => {
               const active = tab === item.id;
