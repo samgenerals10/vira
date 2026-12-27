@@ -23,6 +23,13 @@ export function EditorialBanner({
   kicker = "VERIFIED IDENTITY OF RÉSUMÉ AND ACHIEVEMENT",
   headline = "Verified Identity of Craft & Achievement",
   abbreviation = "An immutable cryptographic standard for professional credentials, peer reviews, and creative histories — architected for sovereign builders.",
+  kpis = [
+    { val: "48", label: "Verified Entries" },
+    { val: "12", label: "Issuers Linked" },
+    { val: "2019", label: "Record Started" },
+  ],
+  onHireClick,
+  resumeUrl = "",
   theme = "white",
 }) {
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
@@ -60,11 +67,11 @@ export function EditorialBanner({
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-              <ViraButton variant="btn-magnetic-primary" theme={theme} href="#projects">
-                Explore Credentials →
+              <ViraButton variant="btn-magnetic-primary" theme={theme} onClick={onHireClick} href={onHireClick ? undefined : "#contact"}>
+                Explore Credentials / Hire Me →
               </ViraButton>
-              <ViraButton variant="btn-editorial-outline" theme="black" href="#resume">
-                Download Résumé
+              <ViraButton variant="btn-editorial-outline" theme="black" href={resumeUrl || "#projects"}>
+                {resumeUrl ? "Download Résumé" : "View Work"}
               </ViraButton>
             </div>
           </div>
@@ -91,11 +98,7 @@ export function EditorialBanner({
           overflow: "hidden",
         }}
       >
-        {[
-          { val: "48", label: "Verified Entries" },
-          { val: "12", label: "Issuers Linked" },
-          { val: "2019", label: "Record Started" },
-        ].map((stat, idx) => (
+        {kpis.map((stat, idx) => (
           <div
             key={stat.label}
             style={{

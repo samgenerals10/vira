@@ -10,14 +10,32 @@ export default async function StudioPage() {
     active_button: "btn-magnetic-primary",
     active_theme: "white",
   };
+  let profile = null;
+  let projects = [];
+  let dispatches = [];
 
   try {
     const supabase = await createClient();
-    const { data } = await supabase.from("site_active_config").select("*").eq("id", "flagship").maybeSingle();
-    if (data) config = data;
+    const [cfgRes, profRes, projRes, dispRes] = await Promise.all([
+      supabase.from("site_active_config").select("*").eq("id", "flagship").maybeSingle(),
+      supabase.from("portfolio_profile").select("*").eq("id", "flagship").maybeSingle(),
+      supabase.from("portfolio_projects").select("*").order("sort_order", { ascending: true }),
+      supabase.from("portfolio_dispatches").select("*").order("created_at", { ascending: false }).limit(20),
+    ]);
+    if (cfgRes.data) config = cfgRes.data;
+    if (profRes.data) profile = profRes.data;
+    if (projRes.data) projects = projRes.data;
+    if (dispRes.data) dispatches = dispRes.data;
   } catch {
     // Fallback
   }
 
-  return <StudioClient initialConfig={config} />;
+  return (
+    <StudioClient
+      initialConfig={config}
+      initialProfile={profile}
+      initialProjects={projects}
+      initialDispatches={dispatches}
+    />
+  );
 }
