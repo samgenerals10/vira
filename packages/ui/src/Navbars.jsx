@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ViraMark } from "./ViraMark";
 import { ViraWordmark } from "./ViraWordmark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -28,36 +29,33 @@ export function MobileTopHeader({ ownerName = "Samuel A. Mensah", current = "por
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+        <Link href="/" prefetch={true} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <ViraMark size={22} theme={theme} />
           <div>
             <div style={{ fontSize: "0.84rem", fontWeight: 700, color: t.text }}>{ownerName}</div>
-            <div style={{ fontSize: "0.66rem", color: t.gold, fontWeight: 700, letterSpacing: "0.08em" }}>● VIRA</div>
+            <div style={{ fontSize: "0.66rem", color: "#C5A46D", fontWeight: 700, letterSpacing: "0.08em" }}>● VIRA</div>
           </div>
-        </a>
+        </Link>
         {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
       </div>
-      <div style={{ display: "flex", gap: 6, marginTop: 10, overflowX: "auto" }}>
+      <div style={{ display: "flex", gap: 18, marginTop: 10, overflowX: "auto" }}>
         {SURFACES.map((s) => {
           const active = current === s.id;
           return (
-            <a
+            <Link
               key={s.id}
               href={s.href}
+              prefetch={true}
+              className="vira-nav-underline"
+              data-active={active ? "true" : "false"}
               style={{
-                padding: "5px 12px",
-                borderRadius: 999,
-                background: active ? t.goldFoil : t.bg,
-                color: active ? "#0A0A0A" : t.muted,
-                border: `1px solid ${active ? "transparent" : t.border}`,
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                textDecoration: "none",
-                whiteSpace: "nowrap",
+                color: active ? "#06B6D4" : t.text,
+                fontWeight: active ? 700 : 500,
+                fontSize: "0.82rem",
               }}
             >
               {s.label}
-            </a>
+            </Link>
           );
         })}
       </div>
@@ -203,34 +201,32 @@ export function ViraNavbar({
             boxSizing: "border-box",
           }}
         >
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+          <Link href="/" prefetch={true} style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={26} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={15} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
+              <div style={{ fontSize: "0.62rem", color: isBlack ? "#C5A46D" : "#5A564E", letterSpacing: "0.02em", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
-          </a>
+          </Link>
 
-          <nav style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: 4, borderRadius: 999, background: isBlack ? "#1E1E1E" : "#111111" }}>
+          <nav style={{ display: "flex", alignItems: "center", gap: 28 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
-                <a
+                <Link
                   key={s.id}
                   href={s.href}
-                  className={active ? "vira-knob-btn" : "vira-pill-detach"}
+                  prefetch={true}
+                  className="vira-nav-underline"
+                  data-active={active ? "true" : "false"}
                   style={{
-                    padding: "7px 18px",
-                    borderRadius: 999,
-                    background: active ? t.goldFoil : "transparent",
-                    color: active ? "#0A0A0A" : "#FFFFFF",
+                    color: active ? "#06B6D4" : t.text,
                     fontWeight: active ? 700 : 500,
-                    fontSize: "0.84rem",
-                    textDecoration: "none",
+                    fontSize: "0.9rem",
                   }}
                 >
                   {s.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -259,34 +255,31 @@ export function ViraNavbar({
             boxSizing: "border-box",
           }}
         >
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+          <Link href="/" prefetch={true} style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
+              <div style={{ fontSize: "0.62rem", color: isBlack ? "#C5A46D" : "#5A564E", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
-          </a>
-          <nav style={{ display: "flex", gap: 8 }}>
+          </Link>
+          <nav style={{ display: "flex", gap: 24 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
-                <a
+                <Link
                   key={s.id}
                   href={s.href}
-                  className={active ? "vira-knob-btn" : "vira-hover-item"}
+                  prefetch={true}
+                  className="vira-nav-underline"
+                  data-active={active ? "true" : "false"}
                   style={{
-                    padding: "7px 14px",
-                    borderRadius: 8,
-                    background: active ? t.goldFoil : t.bg,
-                    color: active ? "#0A0A0A" : t.text,
-                    border: `1px solid ${active ? "transparent" : t.border}`,
+                    color: active ? "#06B6D4" : t.text,
                     fontWeight: 700,
-                    fontSize: "0.82rem",
-                    textDecoration: "none",
+                    fontSize: "0.86rem",
                   }}
                 >
                   {s.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -301,39 +294,33 @@ export function ViraNavbar({
     return (
       <div className="vira-desktop-only" style={{ padding: "12px 24px", borderBottom: `1px solid ${t.border}`, background: t.surface, width: "100%", boxSizing: "border-box" }}>
         <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
+          <Link href="/" prefetch={true} style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
             <span style={{ padding: 6, borderRadius: "50%", border: "1px dashed #C5A46D" }}>
               <ViraMark size={20} theme={theme} animated loop />
             </span>
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
+              <div style={{ fontSize: "0.62rem", color: isBlack ? "#C5A46D" : "#5A564E", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
-          </a>
-          <nav style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          </Link>
+          <nav style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
-                <a
+                <Link
                   key={s.id}
                   href={s.href}
-                  className={active ? "vira-knob-btn" : "vira-hover-item"}
+                  prefetch={true}
+                  className="vira-nav-underline"
+                  data-active={active ? "true" : "false"}
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "6px 14px",
-                    borderRadius: 999,
-                    background: active ? t.goldFoil : "transparent",
-                    color: active ? "#0A0A0A" : t.muted,
+                    color: active ? "#06B6D4" : t.text,
                     fontWeight: active ? 700 : 500,
-                    fontSize: "0.85rem",
-                    textDecoration: "none",
+                    fontSize: "0.86rem",
                   }}
                 >
-                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: active ? "#0A0A0A" : t.border }} />
                   {s.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -348,33 +335,31 @@ export function ViraNavbar({
     return (
       <div className="vira-desktop-only" style={{ padding: "12px 24px", background: t.bg, borderBottom: `1px solid ${t.border}`, width: "100%", boxSizing: "border-box" }}>
         <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+          <Link href="/" prefetch={true} style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={14} theme={theme} />
-              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
+              <div style={{ fontSize: "0.62rem", color: isBlack ? "#C5A46D" : "#5A564E", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
-          </a>
-          <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 6 }}>
+          </Link>
+          <nav style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
-                <a
+                <Link
                   key={s.id}
                   href={s.href}
-                  className={active ? "vira-knob-btn" : "vira-hover-item"}
+                  prefetch={true}
+                  className="vira-nav-underline"
+                  data-active={active ? "true" : "false"}
                   style={{
-                    padding: "7px 16px",
-                    borderRadius: 999,
-                    background: active ? t.goldFoil : "transparent",
-                    color: active ? "#0A0A0A" : t.muted,
+                    color: active ? "#06B6D4" : t.text,
                     fontWeight: 700,
-                    fontSize: "0.82rem",
-                    textDecoration: "none",
+                    fontSize: "0.86rem",
                   }}
                 >
                   {s.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -389,36 +374,33 @@ export function ViraNavbar({
     <div className="vira-desktop-only" style={{ background: t.goldFoil, padding: "12px 24px 0", width: "100%", boxSizing: "border-box" }}>
       <div style={{ width: "100%" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+          <Link href="/" prefetch={true} style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme="white" animated loop />
             <div style={{ lineHeight: 1.15 }}>
               <ViraWordmark height={15} theme="white" />
               <div style={{ fontSize: "0.62rem", color: "#2A2419", marginTop: 2 }}>Verified Identity of Résumé and Achievement</div>
             </div>
-          </a>
+          </Link>
           {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}
         </div>
-        <nav style={{ display: "flex", gap: 6 }}>
+        <nav style={{ display: "flex", gap: 18, paddingBottom: 6 }}>
           {SURFACES.map((s) => {
             const active = current === s.id;
             return (
-              <a
+              <Link
                 key={s.id}
                 href={s.href}
-                className={active ? "" : "vira-hover-item"}
+                prefetch={true}
+                className="vira-nav-underline"
+                data-active={active ? "true" : "false"}
                 style={{
-                  padding: "10px 20px",
-                  borderTopLeftRadius: 16,
-                  borderTopRightRadius: 16,
-                  background: active ? t.bg : "transparent",
-                  color: active ? t.text : "#0A0A0A",
+                  color: active ? "#0A0A0A" : "#FFFFFF",
                   fontWeight: 700,
-                  fontSize: "0.85rem",
-                  textDecoration: "none",
+                  fontSize: "0.86rem",
                 }}
               >
                 {s.label}
-              </a>
+              </Link>
             );
           })}
         </nav>

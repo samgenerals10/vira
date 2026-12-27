@@ -1,41 +1,48 @@
 /**
- * @vira/core — Shared White/Black themes & Solid Champagne Gold tokens
+ * @vira/core — Shared White/Black themes with Turquoise Blue, Gray, Black, White & Hot Pink accents.
+ * Champagne Gold (#C5A46D) is reserved exclusively for the VIRA Logo & its description.
  */
 export const VIRA_BRAND_TOKENS = {
   obsidian: "#0A0A0A",
   champagneGold: "#C5A46D",
-  champagneShadow: "#967642",
   ivory: "#FFFFFF",
-  silver: "#737373",
-  charcoal: "#171717",
+  turquoise: "#06B6D4",
+  turquoiseDark: "#0891B2",
+  hotPink: "#EC4899",
+  silver: "#71717A",
+  charcoal: "#141414",
 };
 
 const WHITE_THEME = {
   mode: "white",
   bg: "#FFFFFF",
-  surface: "#F7F6F3",
-  surfaceAlt: "#EFECE6",
+  surface: "#F4F4F5",
+  surfaceAlt: "#E4E4E7",
   text: "#0A0A0A",
-  muted: "#5A564E",
-  gold: "#C5A46D",
-  goldFoil: "#C5A46D",
-  goldShadow: "#967642",
-  goldText: "#0A0A0A",
-  border: "#E3DDD2",
+  muted: "#52525B",
+  gold: "#06B6D4",
+  goldFoil: "#06B6D4",
+  goldShadow: "#0891B2",
+  goldText: "#FFFFFF",
+  logoGold: "#C5A46D",
+  pink: "#EC4899",
+  border: "#E4E4E7",
 };
 
 const BLACK_THEME = {
   mode: "black",
   bg: "#0A0A0A",
-  surface: "#171717",
-  surfaceAlt: "#222222",
-  text: "#F5F3EF",
-  muted: "#9A9A9A",
-  gold: "#C5A46D",
-  goldFoil: "#C5A46D",
-  goldShadow: "#8E6F3C",
+  surface: "#141414",
+  surfaceAlt: "#222225",
+  text: "#FAFAFA",
+  muted: "#A1A1AA",
+  gold: "#06B6D4",
+  goldFoil: "#06B6D4",
+  goldShadow: "#0E7490",
   goldText: "#0A0A0A",
-  border: "#2C2C2C",
+  logoGold: "#C5A46D",
+  pink: "#EC4899",
+  border: "#27272A",
 };
 
 export const VIRA_THEMES = {

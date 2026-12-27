@@ -35,18 +35,18 @@ export function EditorialBanner({
           right: 0,
           width: 140,
           height: 4,
-          background: t.goldFoil,
+          background: "#C5A46D",
         }}
       />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 360px" }}>
-          <p style={{ color: "#A88444", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
+          <p style={{ color: t.pink || "#EC4899", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
             {kicker}
           </p>
           <h1 style={{ margin: "0 0 0.9rem" }} aria-label={headline}>
             <ViraWordmark height={42} theme={theme} />
           </h1>
-          <p style={{ color: t.muted, fontSize: "0.98rem", maxWidth: 620, margin: "0 0 1.5rem", lineHeight: 1.65 }}>
+          <p style={{ color: t.mode === "black" ? "#D6C5A3" : "#3F3D38", fontSize: "0.98rem", maxWidth: 620, margin: "0 0 1.5rem", lineHeight: 1.65 }}>
             {abbreviation}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -147,7 +147,7 @@ export function PostFeed({ posts = [], theme = "night" }) {
     <section aria-label="Live Post Feed">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
         <h2 style={{ color: t.text, fontSize: "1.2rem", margin: 0 }}>Latest Updates &amp; Dispatches</h2>
-        <span style={{ color: t.gold, fontSize: "0.78rem", fontWeight: 600 }}>LIVE FEED</span>
+        <span style={{ color: t.pink || "#EC4899", fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.08em" }}>● LIVE FEED</span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 14 }}>
         {posts.map((post, idx) => (
@@ -156,13 +156,13 @@ export function PostFeed({ posts = [], theme = "night" }) {
             style={{
               background: t.surface,
               border: `1px solid ${t.border}`,
-              borderLeft: `3px solid ${t.gold}`,
+              borderLeft: `3px solid ${idx === 0 ? (t.pink || "#EC4899") : t.gold}`,
               borderRadius: 16,
               padding: "1.1rem 1.25rem",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: t.muted, marginBottom: 6 }}>
-              <span style={{ color: t.gold, fontWeight: 700 }}>{post.tag}</span>
+              <span style={{ color: idx === 0 ? (t.pink || "#EC4899") : t.gold, fontWeight: 700 }}>{post.tag}</span>
               <span>{post.publishedAt}</span>
             </div>
             <h3 style={{ color: t.text, fontSize: "1rem", margin: "0 0 0.4rem" }}>{post.title}</h3>
