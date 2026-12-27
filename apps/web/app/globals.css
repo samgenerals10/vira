@@ -156,11 +156,21 @@
   animation-iteration-count: 1;
 }
 
+/* WCAG 2.2 AA Keyboard Focus Ring */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2.5px solid #6d4aff;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vira-anim-corner,
   .vira-anim-frame,
-  .vira-anim-wordmark {
+  .vira-anim-wordmark,
+  .vira-knob-btn,
+  .vira-hover-item,
+  .vira-nav-underline::after {
     animation: none !important;
+    transition: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;
     transform: none !important;
