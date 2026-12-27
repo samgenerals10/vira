@@ -211,19 +211,19 @@ export function ViraNavbar({
             </div>
           </a>
 
-          <nav style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <nav style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: 4, borderRadius: 999, background: isBlack ? "#1E1E1E" : "#111111" }}>
             {SURFACES.map((s) => {
               const active = current === s.id;
               return (
                 <a
                   key={s.id}
                   href={s.href}
-                  className={active ? "vira-knob-btn" : "vira-hover-item"}
+                  className={active ? "vira-knob-btn" : "vira-pill-detach"}
                   style={{
                     padding: "7px 18px",
                     borderRadius: 999,
                     background: active ? t.goldFoil : "transparent",
-                    color: active ? "#0A0A0A" : t.text,
+                    color: active ? "#0A0A0A" : "#FFFFFF",
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.84rem",
                     textDecoration: "none",
