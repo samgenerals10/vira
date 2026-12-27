@@ -36,13 +36,14 @@ export default async function SystemPage() {
   }
 
   const { supabase, user, aal } = gate;
-  const [{ data: features }, { data: tenants }, { data: catalogue }, { data: audits }, { data: activeConfig }, { data: inquiries }] = await Promise.all([
+  const [{ data: features }, { data: tenants }, { data: catalogue }, { data: audits }, { data: activeConfig }, { data: inquiries }, { data: credentials }] = await Promise.all([
     supabase.from("features").select("*").order("key"),
     supabase.from("tenants").select("*").order("created_at", { ascending: false }),
     supabase.from("component_catalogue").select("*").order("family"),
     supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(25),
     supabase.from("site_active_config").select("*").eq("id", "flagship").maybeSingle(),
     supabase.from("portfolio_inquiries").select("*").order("created_at", { ascending: false }).limit(50),
+    supabase.from("verified_credentials").select("*").order("created_at", { ascending: false }).limit(50),
   ]);
 
   return (
@@ -55,6 +56,7 @@ export default async function SystemPage() {
       initialCatalogue={catalogue || []}
       initialAudits={audits || []}
       initialInquiries={inquiries || []}
+      initialCredentials={credentials || []}
       initialConfig={activeConfig || { active_navbar: "nav-liquid-mercury-foil", active_loader: "loader-vira-corner-5s", active_button: "btn-magnetic-primary", active_theme: "white", active_effect: "effect-none" }}
     />
   );

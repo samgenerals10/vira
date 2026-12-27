@@ -34,6 +34,7 @@ export default function SystemConsole({
   initialCatalogue,
   initialAudits,
   initialInquiries = [],
+  initialCredentials = [],
   initialConfig,
 }) {
   const router = useRouter();
@@ -44,7 +45,21 @@ export default function SystemConsole({
   const [familyFilter, setFamilyFilter] = useState("all");
   const [features, setFeatures] = useState(initialFeatures);
   const [catalogue, setCatalogue] = useState(initialCatalogue);
+  const [credentials, setCredentials] = useState(initialCredentials);
   const [audits, setAudits] = useState(initialAudits);
+
+  async function updateCredentialStatus(id, status) {
+    setMsg(`Updating credential to ${status}...`);
+    const res = await fetch("/api/credentials", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
+    const data = await res.json();
+    if (!res.ok) return setMsg(`Error: ${data.error}`);
+    setCredentials((prev) => prev.map((c) => (c.id === id ? data.credential : c)));
+    setMsg(`Credential marked ${status}.`);
+  }
   const [reason, setReason] = useState("Founder system update");
   const [msg, setMsg] = useState("");
   const [busyKey, setBusyKey] = useState(null);
@@ -257,6 +272,7 @@ export default function SystemConsole({
 
   const sidebarItems = [
     { id: "catalogue", label: "Design Catalogue" },
+    { id: "credentials", label: `Trust Ledger (${credentials.length})` },
     { id: "inquiries", label: `Inquiries (${initialInquiries.length})` },
     { id: "features", label: "Feature Lifecycle" },
     { id: "tenants", label: "Users & Tenants" },
@@ -796,6 +812,31 @@ export default function SystemConsole({
                 >
                   Save Settings
                 </ViraButton>
+              </div>
+            </section>
+          )}
+
+          {/* TRUST & CREDENTIALS LEDGER */}
+          {tab === "credentials" && (
+            <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+                <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Trust &amp; Credentials Ledger ({credentials.length})</h2>
+                <a href="/verify" style={{ color: "#6D4AFF", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>Open Public /verify →</a>
+              </div>
+              <div style={{ display: "grid", gap: 10 }}>
+                {credentials.map((c) => (
+                  <article key={c.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                    <div>
+                      <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6D4AFF" }}>{c.issuer_name} · {c.issued_year} · {c.status.toUpperCase()}</div>
+                      <strong style={{ fontSize: "0.96rem" }}>{c.title}</strong>
+                      <div style={{ fontSize: "0.8rem", color: t.muted }}>{c.subject_name} · <code>{c.credential_hash}</code></div>
+                    </div>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <button type="button" onClick={() => updateCredentialStatus(c.id, "verified")} className="vira-knob-btn" style={{ padding: "6px 14px", borderRadius: 999, border: "none", fontSize: "0.78rem", fontWeight: 700, cursor: "pointer" }}>Verify</button>
+                      <button type="button" onClick={() => updateCredentialStatus(c.id, "revoked")} className="vira-hover-item" style={{ padding: "6px 14px", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, fontSize: "0.78rem", fontWeight: 600, cursor: "pointer" }}>Revoke</button>
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
           )}
