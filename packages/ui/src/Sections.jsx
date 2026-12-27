@@ -40,7 +40,7 @@ export function EditorialBanner({
       />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 360px" }}>
-          <p style={{ color: t.pink || "#EC4899", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
+          <p style={{ color: t.muted, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
             {kicker}
           </p>
           <h1 style={{ margin: "0 0 0.9rem" }} aria-label={headline}>

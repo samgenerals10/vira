@@ -220,7 +220,7 @@ export function ViraNavbar({
                   className="vira-nav-underline"
                   data-active={active ? "true" : "false"}
                   style={{
-                    color: active ? "#06B6D4" : t.text,
+                    color: active ? t.text : t.muted,
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.9rem",
                   }}
@@ -273,7 +273,7 @@ export function ViraNavbar({
                   className="vira-nav-underline"
                   data-active={active ? "true" : "false"}
                   style={{
-                    color: active ? "#06B6D4" : t.text,
+                    color: active ? t.text : t.muted,
                     fontWeight: 700,
                     fontSize: "0.86rem",
                   }}
@@ -314,7 +314,7 @@ export function ViraNavbar({
                   className="vira-nav-underline"
                   data-active={active ? "true" : "false"}
                   style={{
-                    color: active ? "#06B6D4" : t.text,
+                    color: active ? t.text : t.muted,
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.86rem",
                   }}
@@ -353,7 +353,7 @@ export function ViraNavbar({
                   className="vira-nav-underline"
                   data-active={active ? "true" : "false"}
                   style={{
-                    color: active ? "#06B6D4" : t.text,
+                    color: active ? t.text : t.muted,
                     fontWeight: 700,
                     fontSize: "0.86rem",
                   }}

@@ -161,7 +161,7 @@ export function CataloguePreviewCard({
               padding: "2px 8px",
               borderRadius: 999,
               background: isApplied ? t.goldFoil : t.surfaceAlt,
-              color: isApplied ? "#0A0A0A" : t.muted,
+              color: isApplied ? t.goldText : t.muted,
             }}
           >
             {isApplied ? "LIVE ON APP" : item.status}
@@ -181,7 +181,7 @@ export function CataloguePreviewCard({
                 borderRadius: 999,
                 border: isApplied ? `1px solid ${t.border}` : "none",
                 background: isApplied ? t.surfaceAlt : t.goldFoil,
-                color: isApplied ? t.text : "#0A0A0A",
+                color: isApplied ? t.text : t.goldText,
                 fontSize: "0.8rem",
                 fontWeight: 700,
                 cursor: isBusy ? "wait" : "pointer",

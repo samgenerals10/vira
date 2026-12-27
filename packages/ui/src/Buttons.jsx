@@ -13,8 +13,8 @@ export function ViraButton({ variant = "btn-magnetic-primary", children, onClick
 
   const styles = {
     "btn-magnetic-primary": {
-      background: "#06B6D4",
-      color: "#FFFFFF",
+      background: isBlack ? "#FAFAFA" : "#18181B",
+      color: isBlack ? "#0A0A0A" : "#FFFFFF",
       border: "none",
       borderRadius: 999,
       padding: "11px 22px",
@@ -31,9 +31,9 @@ export function ViraButton({ variant = "btn-magnetic-primary", children, onClick
     },
     "btn-ghost-underline": {
       background: "transparent",
-      color: "#0891B2",
+      color: t.text,
       border: "none",
-      borderBottom: "1.5px solid #EC4899",
+      borderBottom: `1.5px solid ${t.muted}`,
       borderRadius: 0,
       paddingLeft: 0,
       paddingRight: 0,
