@@ -1,4 +1,5 @@
 export { ViraMark } from "./ViraMark";
+export { ViraWordmark } from "./ViraWordmark";
 export { ViraAnimatedLogo } from "./ViraAnimatedLogo";
 export { ThemeToggle } from "./ThemeToggle";
 export { ViraButton } from "./Buttons";

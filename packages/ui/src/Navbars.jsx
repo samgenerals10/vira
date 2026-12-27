@@ -1,6 +1,7 @@
 "use client";
 
 import { ViraMark } from "./ViraMark";
+import { ViraWordmark } from "./ViraWordmark";
 import { ThemeToggle } from "./ThemeToggle";
 import { VIRA_THEMES } from "@vira/core";
 
@@ -207,8 +208,8 @@ export function ViraNavbar({
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={26} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, color: t.text, letterSpacing: "0.1em", fontSize: "0.9rem" }}>VIRA</div>
-              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em" }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <ViraWordmark height={15} theme={theme} />
+              <div style={{ fontSize: "0.62rem", color: t.muted, letterSpacing: "0.02em", marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
 
@@ -263,8 +264,8 @@ export function ViraNavbar({
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, color: t.text }}>VIRA</div>
-              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <ViraWordmark height={14} theme={theme} />
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
           <nav style={{ display: "flex", gap: 8 }}>
@@ -306,8 +307,8 @@ export function ViraNavbar({
               <ViraMark size={20} theme={theme} animated loop />
             </span>
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, color: t.text, letterSpacing: "0.14em", fontSize: "0.85rem" }}>VIRA</div>
-              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <ViraWordmark height={14} theme={theme} />
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
           <nav style={{ display: "flex", alignItems: "center", gap: 22 }}>
@@ -347,8 +348,8 @@ export function ViraNavbar({
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme={theme} animated loop />
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, color: t.text }}>VIRA</div>
-              <div style={{ fontSize: "0.62rem", color: t.muted }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <ViraWordmark height={14} theme={theme} />
+              <div style={{ fontSize: "0.62rem", color: t.muted, marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
           <nav style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4 }}>
@@ -387,8 +388,8 @@ export function ViraNavbar({
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <ViraMark size={24} theme="white" animated loop />
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, color: "#0A0A0A", letterSpacing: "0.08em" }}>VIRA</div>
-              <div style={{ fontSize: "0.62rem", color: "#2A2419" }}>Visibility, Identity, Résumé &amp; Achievements</div>
+              <ViraWordmark height={15} theme="white" />
+              <div style={{ fontSize: "0.62rem", color: "#2A2419", marginTop: 2 }}>Visibility, Identity, Résumé &amp; Achievements</div>
             </div>
           </a>
           {onToggleTheme && <ThemeToggle theme={theme} onToggle={onToggleTheme} />}

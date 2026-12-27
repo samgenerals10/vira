@@ -4,6 +4,7 @@ import { useState } from "react";
 import { VIRA_THEMES } from "@vira/core";
 import { ViraButton } from "./Buttons";
 import { ViraAnimatedLogo } from "./ViraAnimatedLogo";
+import { ViraWordmark } from "./ViraWordmark";
 
 /**
  * Editorial Banner (Mobile-First -> Tablet -> Desktop).
@@ -42,8 +43,8 @@ export function EditorialBanner({
           <p style={{ color: "#A88444", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", margin: "0 0 0.6rem" }}>
             {kicker}
           </p>
-          <h1 style={{ color: t.text, fontSize: "clamp(2rem, 4.5vw, 3.25rem)", margin: "0 0 0.75rem", lineHeight: 1.08, letterSpacing: "0.06em" }}>
-            {headline}
+          <h1 style={{ margin: "0 0 0.9rem" }} aria-label={headline}>
+            <ViraWordmark height={42} theme={theme} />
           </h1>
           <p style={{ color: t.muted, fontSize: "0.98rem", maxWidth: 620, margin: "0 0 1.5rem", lineHeight: 1.65 }}>
             {abbreviation}

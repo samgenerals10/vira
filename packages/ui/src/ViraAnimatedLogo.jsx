@@ -1,5 +1,7 @@
 "use client";
 
+import { ViraWordmark } from "./ViraWordmark";
+
 /**
  * Transparent 5-second VIRA Animated Logo matching VIRA Golden Logo Reveal Animation.gif:
  * Loops continuously by default (loop = true) with zero background box.
@@ -39,21 +41,7 @@ export function ViraAnimatedLogo({ size = 110, theme = "white", loop = true }) {
         />
       </svg>
 
-      {/* Custom V I R A wordmark with Champagne Gold triangle inside A */}
-      <svg
-        className="vira-anim-wordmark"
-        width={Math.round(size * 1.45)}
-        height={Math.round(size * 0.34)}
-        viewBox="0 0 220 52"
-        fill="none"
-        aria-label="VIRA"
-      >
-        <path d="M10 8 L26 44 L42 8" stroke={ink} strokeWidth="6.5" strokeLinecap="square" strokeLinejoin="miter" />
-        <path d="M68 8 V44" stroke={ink} strokeWidth="6.5" strokeLinecap="square" />
-        <path d="M96 44 V8 H118 C126 8 130 13 130 19 C130 25 126 29 118 29 H96 M114 29 L131 44" stroke={ink} strokeWidth="6.5" strokeLinecap="square" strokeLinejoin="miter" />
-        <path d="M156 44 L178 9 L200 44" stroke={ink} strokeWidth="6.5" strokeLinecap="square" strokeLinejoin="miter" />
-        <polygon points="178,27 169,44 187,44" fill="#C5A46D" />
-      </svg>
+      <ViraWordmark height={Math.round(size * 0.34)} theme={theme} className="vira-anim-wordmark" />
     </div>
   );
 }
