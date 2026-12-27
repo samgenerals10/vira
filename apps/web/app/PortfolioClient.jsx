@@ -7,6 +7,7 @@ import {
   ViraNavbar,
   SculptedBottomNav,
   EditorialBanner,
+  CapabilitiesGrid,
   ProjectCarousel,
   PostFeed,
 } from "@vira/ui";
@@ -73,13 +74,14 @@ export default function PortfolioClient({ initialConfig }) {
 
       <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "2rem", boxSizing: "border-box" }}>
         <EditorialBanner theme={theme} />
+        <CapabilitiesGrid theme={theme} />
         <ProjectCarousel projects={FEATURED_PROJECTS} theme={theme} />
         <PostFeed posts={POST_FEED} theme={theme} />
 
         <footer style={{ borderTop: `1px solid ${t.border}`, paddingTop: "1.25rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted }}>
-          <span>VIRA · Your identity. Beyond a résumé.</span>
+          <span>VIRA · Verified Identity of Résumé and Achievement</span>
           <div style={{ display: "flex", gap: 16 }}>
-            <a href="/studio" style={{ color: "#A88444", textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
+            <a href="/studio" style={{ color: "#6D4AFF", textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
             <a href="/system" style={{ color: t.text, textDecoration: "none", fontWeight: 700 }}>VIRA System</a>
           </div>
         </footer>

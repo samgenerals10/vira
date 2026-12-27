@@ -4,7 +4,7 @@ export { ViraAnimatedLogo } from "./ViraAnimatedLogo";
 export { ThemeToggle } from "./ThemeToggle";
 export { ViraButton } from "./Buttons";
 export { SurfaceSwitcherBar, MobileTopHeader, SculptedBottomNav, ViraNavbar } from "./Navbars";
-export { EditorialBanner, ProjectCarousel, PostFeed } from "./Sections";
+export { EditorialBanner, CapabilitiesGrid, ProjectCarousel, PostFeed } from "./Sections";
 export { ViraLoader } from "./Loaders";
 export { CataloguePreviewCard } from "./CataloguePreviewCard";
 

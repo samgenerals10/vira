@@ -16,34 +16,34 @@
   }
 }
 
-/* Tactile 3D sculpted pill/knob button — Editorial Monochrome (#18181B) */
+/* Tactile 3D sculpted pill/knob button — Royal Violet (#6D4AFF) */
 .vira-knob-btn {
-  background: #18181b;
+  background: #6d4aff;
   color: #ffffff;
   box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.2),
-    0 3px 6px rgba(0, 0, 0, 0.14),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+    0 8px 20px rgba(109, 74, 255, 0.3),
+    0 3px 6px rgba(0, 0, 0, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -2px 4px rgba(67, 38, 184, 0.42);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 220ms ease;
 }
 
 .vira-knob-btn:hover {
-  background: #27272a;
+  background: #5b36f5;
   transform: translateY(-1.5px);
   box-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.24),
-    0 4px 10px rgba(0, 0, 0, 0.16),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+    0 12px 26px rgba(109, 74, 255, 0.38),
+    0 4px 10px rgba(0, 0, 0, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(67, 38, 184, 0.38);
 }
 
 .vira-knob-btn:active {
   transform: translateY(1px) scale(0.985);
   box-shadow:
-    0 3px 8px rgba(0, 0, 0, 0.16),
+    0 3px 8px rgba(109, 74, 255, 0.25),
     0 1px 3px rgba(0, 0, 0, 0.12),
     inset 0 1px 2px rgba(0, 0, 0, 0.28);
 }
@@ -57,13 +57,13 @@
 }
 
 .vira-hover-item:hover {
-  background-color: rgba(113, 113, 122, 0.12) !important;
-  border-color: #71717a !important;
+  background-color: rgba(109, 74, 255, 0.1) !important;
+  border-color: #6d4aff !important;
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(109, 74, 255, 0.14);
 }
 
-/* Clean text nav link with animated monochrome underline */
+/* Clean text nav link with animated Royal Violet underline */
 .vira-nav-underline {
   position: relative;
   display: inline-flex;
@@ -81,12 +81,26 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 2.5px;
   border-radius: 999px;
-  background: currentColor;
+  background: #6d4aff;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Responsive Core Capabilities Grid (2 cols mobile -> 3 cols tablet/desktop) */
+.vira-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .vira-cap-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 
 .vira-nav-underline:hover::after,

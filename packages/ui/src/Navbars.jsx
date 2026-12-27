@@ -132,14 +132,14 @@ export function SculptedBottomNav({
               width: 54,
               height: 54,
               borderRadius: "50%",
-              background: t.goldFoil,
-              color: "#0A0A0A",
+              background: "#6D4AFF",
+              color: "#FFFFFF",
               border: `4px solid ${t.bg}`,
               fontSize: "1.4rem",
               fontWeight: 700,
               cursor: "pointer",
               marginTop: -26,
-              boxShadow: "0 8px 22px rgba(197,164,109,0.45)",
+              boxShadow: "0 10px 24px rgba(109, 74, 255, 0.45)",
             }}
           >
             +
