@@ -136,11 +136,12 @@ export default function PortfolioClient({
         onToggleTheme={toggleTheme}
       />
 
-      <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "2.25rem", boxSizing: "border-box" }}>
+      <main style={{ width: "100%", margin: 0, padding: 0, display: "grid", gap: "2.5rem", boxSizing: "border-box" }}>
         <EditorialBanner
           kicker="ENGINEER · EDUCATOR · BUILDER"
           headline={initialProfile?.owner_name || "Samuel Adjetey Mensah"}
           abbreviation={initialProfile?.bio && !initialProfile.bio.includes("cryptographic") ? initialProfile.bio : "I build dependable software, mentor engineers, and craft tools that help people share real work."}
+          bannerUrl={initialProfile?.resume_url?.match(/\.(png|jpe?g|webp)$/i) ? initialProfile.resume_url : ""}
           resumeUrl={initialProfile?.resume_url}
           onHireClick={() => setHireOpen((prev) => !prev)}
           theme={theme}
@@ -150,12 +151,16 @@ export default function PortfolioClient({
           <section
             id="contact"
             style={{
+              maxWidth: 1080,
+              width: "calc(100% - 48px)",
+              margin: "0 auto",
               background: t.surface,
               border: `1.5px solid ${t.gold}`,
               borderRadius: 20,
               padding: "1.5rem",
               display: "grid",
               gap: 14,
+              boxSizing: "border-box",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -224,12 +229,10 @@ export default function PortfolioClient({
 
         <ProjectCarousel projects={projects} theme={theme} />
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2rem", paddingTop: "0.5rem" }}>
-          <ExperienceTimeline experiences={initialExperiences} theme={theme} />
-          <PostFeed posts={posts} theme={theme} />
-        </div>
+        <ExperienceTimeline experiences={initialExperiences} theme={theme} />
+        <PostFeed posts={posts} theme={theme} />
 
-        <footer style={{ borderTop: `1px solid ${t.border}`, paddingTop: "1.25rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted }}>
+        <footer style={{ maxWidth: 1080, width: "100%", margin: "0 auto", padding: "0 24px 1.5rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted, boxSizing: "border-box" }}>
           <span>VIRA · Verified Identity of Résumé and Achievement</span>
           <div style={{ display: "flex", gap: 16 }}>
             <a href="/studio" style={{ color: "#6D4AFF", textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
