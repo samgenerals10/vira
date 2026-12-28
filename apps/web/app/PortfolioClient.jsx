@@ -8,40 +8,35 @@ import {
   ViraNavbar,
   SculptedBottomNav,
   EditorialBanner,
-  CapabilitiesGrid,
   ProjectCarousel,
   ExperienceTimeline,
-  EducationCredibilityGrid,
-  ServicesGrid,
   PostFeed,
-  ViraButton,
-  AssistantWidget,
 } from "@vira/ui";
 
 const FALLBACK_PROJECTS = [
   {
     id: "kentemesh",
-    category: "SYSTEMS ARCHITECTURE",
+    category: "Systems",
     year: "2026",
-    title: "KenteMesh — Edge Telemetry Fabric",
-    summary: "Zero-copy eBPF and Raft observability mesh across 14 West African POPs.",
+    title: "KenteMesh",
+    summary: "Community mesh networking and observability toolkit for resilient local connectivity.",
     metric: "1.4M events/sec · 99.99% uptime",
   },
   {
     id: "foundations-guild",
-    category: "TECHNICAL EDUCATION",
+    category: "Education",
     year: "2025",
-    title: "Foundations Guild — Systems Curriculum",
-    summary: "16-week systems engineering fellowship covering storage engines & consensus.",
+    title: "Foundations Guild",
+    summary: "Hands-on systems engineering curriculum and mentorship cohort.",
     metric: "420+ engineers mentored",
   },
   {
     id: "vira-monograph",
-    category: "PRODUCT PLATFORM",
+    category: "Identity",
     year: "2026",
-    title: "VIRA — Living Editorial Monograph",
-    summary: "Component-driven portfolio SaaS & Founder System built for global professionals.",
-    metric: "Verified Identity · Phase 2",
+    title: "VIRA",
+    summary: "Clean, verifiable portfolios built for real human work.",
+    metric: "Modular Portfolio Platform",
   },
 ];
 
@@ -49,15 +44,15 @@ const FALLBACK_DISPATCHES = [
   {
     id: "d1",
     tag: "RELEASE",
-    title: "VIRA Phase 2: Live Supabase Portfolio & Studio Publishing",
-    excerpt: "Portfolio projects, dispatches, and Hire Me inquiries now persist directly in Supabase PostgreSQL.",
+    title: "Published field notes on KenteMesh",
+    excerpt: "Updated architecture notes and latency benchmarks.",
     publishedAt: "Today",
   },
   {
     id: "d2",
-    tag: "ARCHITECTURE",
-    title: "Designing Multi-Tenant RLS for Modular Portfolios",
-    excerpt: "How VIRA isolates tenant workspaces, snapshots, and Founder System controls behind aal2 MFA.",
+    tag: "COHORT",
+    title: "Spring mentorship cohort applications open",
+    excerpt: "16-week systems engineering fellowship.",
     publishedAt: "Dec 2026",
   },
 ];
@@ -68,7 +63,6 @@ export default function PortfolioClient({
   initialProjects,
   initialDispatches,
   initialExperiences = [],
-  initialCredentials = [],
 }) {
   const [theme, setTheme] = useState(initialConfig?.active_theme || "white");
   const [bottomTab, setBottomTab] = useState("Home");
@@ -90,12 +84,6 @@ export default function PortfolioClient({
         publishedAt: d.published_label || "Today",
       }))
     : FALLBACK_DISPATCHES;
-
-  const kpis = [
-    { val: String(initialProfile?.verified_entries_count ?? 48), label: "Verified Entries" },
-    { val: String(initialProfile?.issuers_count ?? 12), label: "Issuers Linked" },
-    { val: String(initialProfile?.record_started_year || "2019"), label: "Record Started" },
-  ];
 
   async function submitInquiry(e) {
     e.preventDefault();
@@ -148,12 +136,11 @@ export default function PortfolioClient({
         onToggleTheme={toggleTheme}
       />
 
-      <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "2rem", boxSizing: "border-box" }}>
+      <main style={{ width: "100%", margin: 0, padding: "1.5rem 24px", display: "grid", gap: "2.25rem", boxSizing: "border-box" }}>
         <EditorialBanner
-          kicker={initialProfile?.kicker}
-          headline={initialProfile?.headline}
-          abbreviation={initialProfile?.bio}
-          kpis={kpis}
+          kicker="ENGINEER · EDUCATOR · BUILDER"
+          headline={initialProfile?.owner_name || "Samuel Adjetey Mensah"}
+          abbreviation={initialProfile?.bio && !initialProfile.bio.includes("cryptographic") ? initialProfile.bio : "I build dependable software, mentor engineers, and craft tools that help people share real work."}
           resumeUrl={initialProfile?.resume_url}
           onHireClick={() => setHireOpen((prev) => !prev)}
           theme={theme}
@@ -173,9 +160,9 @@ export default function PortfolioClient({
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Commission / Hire Samuel</h2>
+                <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Hire / Work With Samuel</h2>
                 <p style={{ margin: "4px 0 0", fontSize: "0.85rem", color: t.muted }}>
-                  Direct inquiry persisted to VIRA System.
+                  Send a message directly to VIRA System.
                 </p>
               </div>
               <button
@@ -227,7 +214,7 @@ export default function PortfolioClient({
                   className="vira-knob-btn"
                   style={{ padding: "10px 22px", borderRadius: 999, border: "none", fontWeight: 700, cursor: "pointer" }}
                 >
-                  {submitting ? "Sending..." : "Send Inquiry →"}
+                  {submitting ? "Sending..." : "Send Message →"}
                 </button>
                 {inquiryStatus && <span style={{ fontSize: "0.86rem", fontWeight: 600, color: t.gold }}>{inquiryStatus}</span>}
               </div>
@@ -235,18 +222,12 @@ export default function PortfolioClient({
           </section>
         )}
 
-        <CapabilitiesGrid theme={theme} />
         <ProjectCarousel projects={projects} theme={theme} />
-        <ExperienceTimeline experiences={initialExperiences} theme={theme} />
-        <EducationCredibilityGrid credentials={initialCredentials} theme={theme} />
-        <ServicesGrid
-          theme={theme}
-          onSelectService={(scope) => {
-            setInquiry((prev) => ({ ...prev, scope }));
-            setHireOpen(true);
-          }}
-        />
-        <PostFeed posts={posts} theme={theme} />
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2rem", paddingTop: "0.5rem" }}>
+          <ExperienceTimeline experiences={initialExperiences} theme={theme} />
+          <PostFeed posts={posts} theme={theme} />
+        </div>
 
         <footer style={{ borderTop: `1px solid ${t.border}`, paddingTop: "1.25rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted }}>
           <span>VIRA · Verified Identity of Résumé and Achievement</span>
@@ -264,7 +245,6 @@ export default function PortfolioClient({
         onOrbClick={toggleTheme}
         theme={theme}
       />
-      <AssistantWidget ownerName={initialProfile?.owner_name || "Samuel Adjetey Mensah"} slug="flagship" theme={theme} />
     </div>
   );
 }
