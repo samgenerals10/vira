@@ -138,7 +138,7 @@ export function CataloguePreviewCard({
         style={{
           height: 132,
           borderRadius: 14,
-          background: t.surfaceAlt,
+          background: t.surface,
           border: `1px solid ${t.border}`,
           padding: 14,
           display: "grid",
@@ -216,8 +216,8 @@ export function CataloguePreviewCard({
               onClick={() => onToggleStatus(item)}
               className="vira-hover-item"
               style={{
-                padding: "8px 12px",
-                borderRadius: 8,
+                padding: "9px 14px",
+                borderRadius: 999,
                 border: `1px solid ${t.border}`,
                 background: t.bg,
                 color: t.text,

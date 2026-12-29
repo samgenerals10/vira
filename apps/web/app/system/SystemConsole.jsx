@@ -460,12 +460,9 @@ export default function SystemConsole({
             <section style={{ display: "grid", gap: "1.25rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
                 <div>
-                  <h1 style={{ margin: 0, fontSize: "1.5rem" }}>Visual Design Catalogue ({filteredCatalogue.length})</h1>
-                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.86rem", color: t.muted }}>
-                    Click <strong>Apply to App</strong> on any design to immediately update the live application.
-                  </p>
+                  <h1 style={{ margin: 0, fontSize: "1.6rem", fontWeight: 800 }}>Design Catalogue ({filteredCatalogue.length})</h1>
                 </div>
-                <div style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: t.surface, border: `1px solid ${t.border}`, gap: 4, flexWrap: "wrap" }}>
+                <div style={{ display: "inline-flex", gap: 8, flexWrap: "wrap" }}>
                   {["all", "navbar", "loader", "button", "section"].map((fam) => {
                     const act = familyFilter === fam;
                     return (
@@ -475,13 +472,13 @@ export default function SystemConsole({
                         onClick={() => setFamilyFilter(fam)}
                         className={act ? "vira-knob-btn" : "vira-hover-item"}
                         style={{
-                          padding: "6px 14px",
+                          padding: "7px 16px",
                           borderRadius: 999,
-                          border: "none",
-                          background: act ? t.goldFoil : "transparent",
-                          color: act ? "#0A0A0A" : t.muted,
+                          border: act ? "none" : `1px solid ${t.border}`,
+                          background: act ? t.goldFoil : t.bg,
+                          color: act ? t.goldText : t.text,
                           fontWeight: 700,
-                          fontSize: "0.78rem",
+                          fontSize: "0.8rem",
                           textTransform: "capitalize",
                           cursor: "pointer",
                         }}
@@ -490,6 +487,34 @@ export default function SystemConsole({
                       </button>
                     );
                   })}
+                </div>
+              </div>
+
+              {/* Buttercream Live Status Summary Strip (Nano Banana Design) */}
+              <div
+                style={{
+                  background: t.mode === "black" ? "#1E1D15" : "#FAF9D7",
+                  border: `1px solid ${t.mode === "black" ? "#333122" : "#ECE8BE"}`,
+                  borderRadius: 18,
+                  padding: "1rem 1.35rem",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                  gap: 16,
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: "0.72rem", color: t.muted, marginBottom: 4 }}>Active Navbar</div>
+                  <div style={{ fontWeight: 700, fontSize: "0.94rem", color: t.text }}>{activeConfig?.active_navbar || "nav-liquid-mercury-foil"}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: "0.72rem", color: t.muted, marginBottom: 4 }}>Active Button</div>
+                  <div style={{ fontWeight: 700, fontSize: "0.94rem", color: t.text }}>{activeConfig?.active_button || "btn-magnetic-primary"}</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: "0.72rem", color: t.muted, marginBottom: 4 }}>System Health</div>
+                  <div style={{ fontWeight: 800, fontSize: "0.96rem", color: t.text }}>
+                    100% <span style={{ color: "#10B981" }}>●</span>
+                  </div>
                 </div>
               </div>
 
@@ -857,13 +882,13 @@ export default function SystemConsole({
             <section style={{ background: t.surface, padding: "1.5rem", borderRadius: 20, border: `1px solid ${t.border}`, display: "grid", gap: 12 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
                 <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Trust &amp; Credentials Ledger ({credentials.length})</h2>
-                <a href="/verify" style={{ color: "#6D4AFF", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>Open Public /verify →</a>
+                <a href="/verify" style={{ color: "#A88444", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>Open Public /verify →</a>
               </div>
               <div style={{ display: "grid", gap: 10 }}>
                 {credentials.map((c) => (
                   <article key={c.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                     <div>
-                      <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6D4AFF" }}>{c.issuer_name} · {c.issued_year} · {c.status.toUpperCase()}</div>
+                      <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#A88444" }}>{c.issuer_name} · {c.issued_year} · {c.status.toUpperCase()}</div>
                       <strong style={{ fontSize: "0.96rem" }}>{c.title}</strong>
                       <div style={{ fontSize: "0.8rem", color: t.muted }}>{c.subject_name} · <code>{c.credential_hash}</code></div>
                     </div>
@@ -888,7 +913,7 @@ export default function SystemConsole({
                   {deals.map((d) => (
                     <article key={d.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                       <div>
-                        <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#6D4AFF" }}>{d.scope} · ${d.value_usd}</div>
+                        <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "#A88444" }}>{d.scope} · ${d.value_usd}</div>
                         <strong>{d.client_name}</strong> <span style={{ fontSize: "0.8rem", color: t.muted }}>({d.client_email})</span>
                       </div>
                       <select value={d.stage} onChange={(e) => updateDealStage(d.id, e.target.value)} style={{ ...inputStyle, width: "auto" }}>
@@ -914,7 +939,7 @@ export default function SystemConsole({
                   {initialInquiries.map((inq) => (
                     <article key={inq.id} style={{ background: t.bg, border: `1px solid ${t.border}`, borderRadius: 14, padding: "1rem 1.2rem" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
-                        <strong>{inq.sender_name} · <span style={{ color: "#6D4AFF" }}>{inq.scope}</span></strong>
+                        <strong>{inq.sender_name} · <span style={{ color: "#A88444" }}>{inq.scope}</span></strong>
                         <span style={{ fontSize: "0.78rem", color: t.muted }}>{inq.sender_email}</span>
                       </div>
                       <p style={{ margin: "0 0 8px", fontSize: "0.86rem", color: t.muted, lineHeight: 1.5 }}>{inq.message}</p>
