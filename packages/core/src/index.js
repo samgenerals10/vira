@@ -1,48 +1,49 @@
 /**
- * @vira/core — Nano Banana Violet & Soft Lavender System (#FFFFFF, #F7F6FC, #6D4AFF, #0A0A0A).
+ * @vira/core — Exact Enigma Reference Palette:
+ * Pure White (#FFFFFF), Warm Light Gray (#F7F7F7), Soft Buttercream (#FAF9D7),
+ * Obsidian Black (#111111), Neutral Gray (#666666).
  * Champagne Gold (#C5A46D) is reserved exclusively for the VIRA Logo & its description.
  */
 export const VIRA_BRAND_TOKENS = {
-  obsidian: "#0A0A0A",
+  obsidian: "#111111",
   champagneGold: "#C5A46D",
   ivory: "#FFFFFF",
-  royalViolet: "#6D4AFF",
-  softLavender: "#F5F3FF",
-  emerald: "#10B981",
-  silver: "#64748B",
-  charcoal: "#141418",
+  buttercream: "#FAF9D7",
+  mistGray: "#F7F7F7",
+  silver: "#666666",
+  charcoal: "#161616",
 };
 
 const WHITE_THEME = {
   mode: "white",
   bg: "#FFFFFF",
-  surface: "#F7F6FC",
-  surfaceAlt: "#EDE9FE",
-  text: "#0F0E17",
-  muted: "#64627A",
-  gold: "#6D4AFF",
-  goldFoil: "#6D4AFF",
-  goldShadow: "#4C2EDB",
+  surface: "#F7F7F7",
+  surfaceAlt: "#FAF9D7",
+  text: "#111111",
+  muted: "#666666",
+  gold: "#111111",
+  goldFoil: "#111111",
+  goldShadow: "#000000",
   goldText: "#FFFFFF",
   logoGold: "#C5A46D",
   pink: "#10B981",
-  border: "#E5E3F1",
+  border: "#E6E6E6",
 };
 
 const BLACK_THEME = {
   mode: "black",
-  bg: "#0A0A0D",
-  surface: "#14141A",
-  surfaceAlt: "#1E1C2E",
-  text: "#F8F7FF",
-  muted: "#9E9BB8",
-  gold: "#7C5CFF",
-  goldFoil: "#7C5CFF",
-  goldShadow: "#5B3CE6",
-  goldText: "#FFFFFF",
+  bg: "#0B0B0B",
+  surface: "#151515",
+  surfaceAlt: "#222118",
+  text: "#FAFAFA",
+  muted: "#9E9E9E",
+  gold: "#FAFAFA",
+  goldFoil: "#FAFAFA",
+  goldShadow: "#000000",
+  goldText: "#0B0B0B",
   logoGold: "#C5A46D",
   pink: "#34D399",
-  border: "#262436",
+  border: "#2A2A2A",
 };
 
 export const VIRA_THEMES = {

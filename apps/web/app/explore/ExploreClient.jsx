@@ -61,10 +61,10 @@ export default function ExploreClient({ initialPlans = [], initialPortfolios = [
           <h2 style={{ fontSize: "1.25rem", margin: "0 0 1rem", fontWeight: 700 }}>Simple Pricing</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 16 }}>
             {initialPlans.map((plan) => (
-              <article key={plan.key} style={{ background: t.bg, border: `1.5px solid ${plan.key === "pro" ? "#6D4AFF" : t.border}`, borderRadius: 20, padding: "1.4rem", display: "grid", gap: 12 }}>
+              <article key={plan.key} style={{ background: t.bg, border: `1.5px solid ${plan.key === "pro" ? t.text : t.border}`, borderRadius: 20, padding: "1.4rem", display: "grid", gap: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <h3 style={{ margin: 0, fontSize: "1.08rem" }}>{plan.name}</h3>
-                  <span style={{ fontSize: "0.7rem", fontWeight: 700, padding: "3px 9px", borderRadius: 999, background: "#EDE9FE", color: "#6D4AFF" }}>{plan.badge}</span>
+                  <span style={{ fontSize: "0.7rem", fontWeight: 700, padding: "3px 9px", borderRadius: 999, background: "#FAF9D7", color: "#111111", border: `1px solid ${t.border}` }}>{plan.badge}</span>
                 </div>
                 <div style={{ fontSize: "1.85rem", fontWeight: 800 }}>
                   ${plan.price_usd_monthly}<span style={{ fontSize: "0.85rem", fontWeight: 500, color: t.muted }}>/mo</span>
@@ -94,7 +94,7 @@ export default function ExploreClient({ initialPlans = [], initialPortfolios = [
                   className="vira-hover-item"
                   style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: 18, padding: "1.2rem", textDecoration: "none", color: t.text, display: "grid", gap: 6 }}
                 >
-                  <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#6D4AFF" }}>{p.profile_family}</span>
+                  <span style={{ fontSize: "0.72rem", fontWeight: 700, color: t.muted }}>{p.profile_family}</span>
                   <strong style={{ fontSize: "1.02rem" }}>{p.display_name}</strong>
                   <span style={{ fontSize: "0.84rem", color: t.muted }}>{p.headline}</span>
                   <span style={{ fontSize: "0.78rem", color: "#10B981", fontWeight: 700 }}>/p/{p.slug} →</span>

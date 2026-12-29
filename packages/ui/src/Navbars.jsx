@@ -76,6 +76,7 @@ export function SculptedBottomNav({
   theme = "white",
 }) {
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
+  const isBlack = t.mode === "black";
   const left = items.slice(0, 2);
   const right = items.slice(2, 4);
 
@@ -133,14 +134,14 @@ export function SculptedBottomNav({
               width: 54,
               height: 54,
               borderRadius: "50%",
-              background: "#6D4AFF",
-              color: "#FFFFFF",
+              background: isBlack ? "#FFFFFF" : "#111111",
+              color: isBlack ? "#111111" : "#FFFFFF",
               border: `4px solid ${t.bg}`,
               fontSize: "1.4rem",
               fontWeight: 700,
               cursor: "pointer",
               marginTop: -26,
-              boxShadow: "0 10px 24px rgba(109, 74, 255, 0.45)",
+              boxShadow: "0 10px 24px rgba(0, 0, 0, 0.25)",
             }}
           >
             +

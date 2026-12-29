@@ -13,27 +13,27 @@ export function ViraButton({ variant = "btn-magnetic-primary", children, onClick
 
   const styles = {
     "btn-magnetic-primary": {
-      background: "#6D4AFF",
-      color: "#FFFFFF",
+      background: isBlack ? "#FFFFFF" : "#111111",
+      color: isBlack ? "#111111" : "#FFFFFF",
       border: "none",
       borderRadius: 999,
       padding: "11px 22px",
     },
     "btn-editorial-outline": {
-      background: isBlack ? "rgba(255,255,255,0.1)" : "#FFFFFF",
-      color: isBlack ? "#FFFFFF" : "#0F0E17",
-      border: `1px solid ${isBlack ? "rgba(255,255,255,0.22)" : t.border}`,
+      background: t.bg,
+      color: t.text,
+      border: `1px solid ${t.border}`,
       boxShadow: isBlack
-        ? "0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1)"
-        : "0 4px 12px rgba(109,74,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
+        ? "0 4px 12px rgba(0,0,0,0.35)"
+        : "0 4px 12px rgba(0,0,0,0.05)",
       borderRadius: 999,
       padding: "11px 22px",
     },
     "btn-ghost-underline": {
       background: "transparent",
-      color: "#6D4AFF",
+      color: t.text,
       border: "none",
-      borderBottom: "1.5px solid #6D4AFF",
+      borderBottom: `1.5px solid ${t.text}`,
       borderRadius: 0,
       paddingLeft: 0,
       paddingRight: 0,

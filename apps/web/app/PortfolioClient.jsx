@@ -139,7 +139,7 @@ export default function PortfolioClient({
       <main style={{ width: "100%", margin: 0, padding: 0, display: "grid", gap: "2.5rem", boxSizing: "border-box" }}>
         <EditorialBanner
           kicker="ENGINEER · EDUCATOR · BUILDER"
-          headline={initialProfile?.owner_name || "Samuel Adjetey Mensah"}
+          headline={`${initialProfile?.owner_name || "Samuel Adjetey Mensah"} — Engineer, Educator & Builder`}
           abbreviation={initialProfile?.bio && !initialProfile.bio.includes("cryptographic") ? initialProfile.bio : "I build dependable software, mentor engineers, and craft tools that help people share real work."}
           bannerUrl={initialProfile?.resume_url?.match(/\.(png|jpe?g|webp)$/i) ? initialProfile.resume_url : ""}
           resumeUrl={initialProfile?.resume_url}
@@ -235,7 +235,7 @@ export default function PortfolioClient({
         <footer style={{ maxWidth: 1080, width: "100%", margin: "0 auto", padding: "0 24px 1.5rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: "0.85rem", color: t.muted, boxSizing: "border-box" }}>
           <span>VIRA · Verified Identity of Résumé and Achievement</span>
           <div style={{ display: "flex", gap: 16 }}>
-            <a href="/studio" style={{ color: "#6D4AFF", textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
+            <a href="/studio" style={{ color: t.text, textDecoration: "none", fontWeight: 700 }}>Portfolio Studio</a>
             <a href="/system" style={{ color: t.text, textDecoration: "none", fontWeight: 700 }}>VIRA System</a>
           </div>
         </footer>

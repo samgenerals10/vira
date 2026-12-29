@@ -80,14 +80,14 @@ export function ViraEffectLayer({ effectKey = "effect-none", active = true }) {
           style={{
             position: "absolute",
             inset: 0,
-            background: `radial-gradient(280px circle at ${pos.x}px ${pos.y}px, rgba(109, 74, 255, 0.14), transparent 72%)`,
+            background: `radial-gradient(280px circle at ${pos.x}px ${pos.y}px, rgba(197, 164, 109, 0.16), transparent 72%)`,
           }}
         />
       )}
 
       {effectKey === "effect-pool-scroll" && (
-        <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: 3, background: "rgba(109,74,255,0.12)" }}>
-          <div style={{ width: `${scrollPct}%`, height: "100%", background: "linear-gradient(90deg, #6D4AFF, #C5A46D)", transition: "width 120ms linear" }} />
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: 3, background: "rgba(17,17,17,0.1)" }}>
+          <div style={{ width: `${scrollPct}%`, height: "100%", background: "linear-gradient(90deg, #111111, #C5A46D)", transition: "width 120ms linear" }} />
         </div>
       )}
 
@@ -96,7 +96,7 @@ export function ViraEffectLayer({ effectKey = "effect-none", active = true }) {
           style={{
             position: "absolute",
             inset: 0,
-            background: `radial-gradient(520px at 85% ${Math.max(10, scrollPct)}%, rgba(197,164,109,0.10), rgba(109,74,255,0.06), transparent 75%)`,
+            background: `radial-gradient(520px at 85% ${Math.max(10, scrollPct)}%, rgba(250,249,215,0.22), rgba(197,164,109,0.08), transparent 75%)`,
           }}
         />
       )}
@@ -112,7 +112,7 @@ export function ViraEffectLayer({ effectKey = "effect-none", active = true }) {
               width: 56,
               height: 56,
               borderRadius: "50%",
-              border: "2px solid rgba(109, 74, 255, 0.55)",
+              border: "2px solid rgba(17, 17, 17, 0.45)",
               animation: "viraRippleOut 720ms ease-out forwards",
             }}
           />
@@ -129,7 +129,7 @@ export function ViraEffectLayer({ effectKey = "effect-none", active = true }) {
               width: 10,
               height: 10,
               borderRadius: "50%",
-              background: idx % 2 === 0 ? "rgba(109, 74, 255, 0.45)" : "rgba(197, 164, 109, 0.55)",
+              background: idx % 2 === 0 ? "rgba(17, 17, 17, 0.35)" : "rgba(197, 164, 109, 0.55)",
               transform: `scale(${(idx + 1) / trail.length})`,
               transition: "opacity 220ms ease",
             }}
@@ -175,5 +175,145 @@ export function ViraEffectLayer({ effectKey = "effect-none", active = true }) {
         }
       `}</style>
     </div>
+  );
+}
+
+/**
+ * Global Enigma-style Motion Engine mounted in RootLayout across ALL pages:
+ * 1. Frosted Orb 0%->100% reveal on initial session load
+ * 2. Top scroll progress indicator
+ * 3. Smooth IntersectionObserver scroll-reveal on sections & cards across every route
+ */
+export function ViraGlobalMotion() {
+  const [loaderPct, setLoaderPct] = useState(0);
+  const [showLoader, setShowLoader] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    // 1. Frosted Orb 0%->100% reveal (once per browser tab session)
+    if (!sessionStorage.getItem("vira_orb_seen")) {
+      setShowLoader(true);
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 14);
+        setLoaderPct(pct);
+        if (pct >= 100) {
+          clearInterval(timer);
+          sessionStorage.setItem("vira_orb_seen", "1");
+          setTimeout(() => setShowLoader(false), 240);
+        }
+      }, 65);
+    }
+
+    // 2. Global scroll progress + Connected Scroll-Linked Section Scaling
+    let rafId = 0;
+    const updateScrollMotion = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(100, Math.round((window.scrollY / max) * 100)));
+
+      const vh = window.innerHeight || 800;
+      const stages = document.querySelectorAll(".vira-scroll-stage");
+      stages.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        // When leaving top of viewport, smoothly shrink 1 -> 0.91; when entering from bottom, grow 0.93 -> 1
+        let scale = 1;
+        let opacity = 1;
+        if (rect.top < 0) {
+          const outRatio = Math.min(1, Math.abs(rect.top) / Math.max(300, rect.height));
+          scale = 1 - outRatio * 0.085;
+          opacity = 1 - outRatio * 0.28;
+        } else if (rect.top > vh * 0.35) {
+          const inRatio = Math.min(1, (rect.top - vh * 0.35) / (vh * 0.75));
+          scale = 1 - inRatio * 0.06;
+          opacity = 1 - inRatio * 0.18;
+        }
+        el.style.transform = `scale(${scale.toFixed(4)})`;
+        el.style.opacity = opacity.toFixed(3);
+      });
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateScrollMotion);
+    };
+    updateScrollMotion();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // 3. Global scroll-reveal observer for sections & articles across all pages
+    const targets = Array.from(document.querySelectorAll("main section, main article"));
+    targets.forEach((el) => el.classList.add("vira-reveal-init"));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("vira-reveal-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" },
+    );
+    targets.forEach((el) => io.observe(el));
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  return (
+    <>
+      {/* Top fluid scroll progress hairline */}
+      <div aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, right: 0, height: 2.5, zIndex: 70, pointerEvents: "none" }}>
+        <div style={{ width: `${scrollPct}%`, height: "100%", background: "linear-gradient(90deg, #111111 0%, #C5A46D 100%)", transition: "width 120ms linear" }} />
+      </div>
+
+      {/* Enigma-style Frosted Orb Preloader */}
+      {showLoader && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "#F5F4F8",
+            display: "grid",
+            placeItems: "center",
+            opacity: loaderPct >= 100 ? 0 : 1,
+            transition: "opacity 260ms ease",
+          }}
+        >
+          <div style={{ display: "grid", justifyItems: "center", gap: 22 }}>
+            <div
+              style={{
+                width: "min(240px, 58vw)",
+                height: "min(240px, 58vw)",
+                borderRadius: "50%",
+                background: "radial-gradient(circle at 35% 30%, #FFFFFF 0%, #EBE9F2 68%, #DFDCEB 100%)",
+                boxShadow: "0 24px 60px rgba(15, 14, 23, 0.08), inset 0 2px 12px rgba(255,255,255,0.9)",
+                display: "grid",
+                placeItems: "center",
+                transform: `scale(${0.92 + (loaderPct / 100) * 0.08})`,
+                transition: "transform 120ms ease-out",
+              }}
+            >
+              <span style={{ fontSize: "1.9rem", fontWeight: 700, letterSpacing: "0.22em", color: "#0F0E17" }}>
+                VIRA
+              </span>
+            </div>
+            <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "#52525B", fontVariantNumeric: "tabular-nums" }}>
+              {loaderPct}%
+            </span>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
