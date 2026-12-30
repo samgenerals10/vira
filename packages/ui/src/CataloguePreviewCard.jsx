@@ -6,8 +6,19 @@ import { ViraButton } from "./Buttons";
 import { ViraLoader } from "./Loaders";
 
 /**
+ * Formats component_key (e.g. "btn-magnetic-primary") into a clean human title.
+ */
+function formatComponentTitle(key = "") {
+  return key
+    .replace(/^(btn|nav|loader|section)-/, "")
+    .split("-")
+    .map((w) => (w === "3d" ? "3D" : w === "vira" ? "VIRA" : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
+
+/**
  * Renders a live miniature visual preview of any registered VIRA component
- * (Stitch, Subframe, Nano Banana, Figma) inside the /erp Visual Design Catalogue.
+ * matching Nano Banana's Enigma System Console card layout.
  */
 export function CataloguePreviewCard({
   item,
@@ -20,6 +31,7 @@ export function CataloguePreviewCard({
   const t = VIRA_THEMES[theme] || VIRA_THEMES.white;
   const k = item.component_key;
   const source = item.manifest?.source || "VIRA Studio";
+  const title = formatComponentTitle(k);
 
   function renderMiniature() {
     if (k === "nav-liquid-mercury-foil") {
@@ -124,22 +136,47 @@ export function CataloguePreviewCard({
   return (
     <article
       style={{
-        background: t.surface,
-        border: `1.5px solid ${isApplied ? t.gold : t.border}`,
-        borderRadius: 20,
-        padding: 16,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
+        background: t.bg,
+        border: `1px solid ${t.border}`,
+        borderRadius: 18,
+        padding: 18,
+        display: "grid",
         gap: 14,
+        opacity: isActive ? 1 : 0.62,
+        boxShadow: "0 4px 14px rgba(0,0,0,0.03)",
       }}
     >
+      {/* 1. Clean Title & Spec Subtitle at TOP (Zero Gold Inside Cards) */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: t.text }}>{title}</h3>
+          <div style={{ fontSize: "0.76rem", color: t.muted, marginTop: 3 }}>
+            {source} · {item.family}
+          </div>
+        </div>
+        {isApplied && (
+          <span
+            style={{
+              fontSize: "0.68rem",
+              fontWeight: 700,
+              padding: "2px 8px",
+              borderRadius: 999,
+              background: "#FAF9D7",
+              color: "#111111",
+              border: `1px solid ${t.border}`,
+            }}
+          >
+            Live
+          </span>
+        )}
+      </div>
+
+      {/* 2. Specimen Preview Box in MIDDLE */}
       <div
         style={{
-          height: 132,
-          borderRadius: 14,
+          height: 112,
+          borderRadius: 12,
           background: t.surface,
-          border: `1px solid ${t.border}`,
           padding: 14,
           display: "grid",
           placeItems: "center",
@@ -149,88 +186,66 @@ export function CataloguePreviewCard({
         {renderMiniature()}
       </div>
 
-      <div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-          <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#A88444", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-            {source} · {item.family}
-          </span>
-          <span
+      {/* 3. Compact Left-Aligned Pill Buttons at BOTTOM */}
+      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        {canApply && onApply ? (
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={() => onApply(item)}
+            className={isApplied ? "vira-hover-item" : "vira-knob-btn"}
             style={{
-              fontSize: "0.7rem",
-              fontWeight: 700,
-              padding: "2px 8px",
+              padding: "8px 16px",
               borderRadius: 999,
-              background: isApplied ? t.goldFoil : t.surfaceAlt,
-              color: isApplied ? t.goldText : t.muted,
+              border: isApplied ? `1px solid ${t.border}` : "none",
+              background: isApplied ? "#FAF9D7" : t.goldFoil,
+              color: isApplied ? "#111111" : t.goldText,
+              fontSize: "0.78rem",
+              fontWeight: 700,
+              cursor: isBusy ? "wait" : "pointer",
+              opacity: isBusy ? 0.65 : 1,
             }}
           >
-            {isApplied ? "LIVE ON APP" : item.status}
-          </span>
-        </div>
-        <h3 style={{ margin: "0 0 10px", fontSize: "0.96rem", color: t.text }}>{item.component_key}</h3>
-        <div style={{ display: "flex", gap: 8 }}>
-          {canApply && onApply ? (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => onApply(item)}
-              className={isApplied ? "vira-hover-item" : "vira-knob-btn"}
-              style={{
-                flex: 1,
-                padding: "9px 14px",
-                borderRadius: 999,
-                border: isApplied ? `1px solid ${t.border}` : "none",
-                background: isApplied ? t.surfaceAlt : t.goldFoil,
-                color: isApplied ? t.text : t.goldText,
-                fontSize: "0.8rem",
-                fontWeight: 700,
-                cursor: isBusy ? "wait" : "pointer",
-                opacity: isBusy ? 0.65 : 1,
-              }}
-            >
-              {isBusy ? "Applying..." : isApplied ? "Applied ✓" : "Apply to App"}
-            </button>
-          ) : (
-            <a
-              href="/studio"
-              className="vira-hover-item"
-              style={{
-                flex: 1,
-                textAlign: "center",
-                padding: "8px 10px",
-                borderRadius: 8,
-                border: `1px solid ${t.border}`,
-                color: t.text,
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Preview
-            </a>
-          )}
-          {onToggleStatus && (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => onToggleStatus(item)}
-              className="vira-hover-item"
-              style={{
-                padding: "9px 14px",
-                borderRadius: 999,
-                border: `1px solid ${t.border}`,
-                background: t.bg,
-                color: t.text,
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                cursor: isBusy ? "wait" : "pointer",
-                opacity: isBusy ? 0.65 : 1,
-              }}
-            >
-              {isBusy ? "..." : isActive ? "Pause" : "Enable"}
-            </button>
-          )}
-        </div>
+            {isBusy ? "Applying..." : isApplied ? "Applied ✓" : "Apply to App"}
+          </button>
+        ) : (
+          <a
+            href="/studio"
+            className="vira-hover-item"
+            style={{
+              padding: "8px 16px",
+              borderRadius: 999,
+              border: `1px solid ${t.border}`,
+              color: t.text,
+              fontSize: "0.78rem",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Preview
+          </a>
+        )}
+        {onToggleStatus && (
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={() => onToggleStatus(item)}
+            className="vira-hover-item"
+            style={{
+              padding: "8px 16px",
+              borderRadius: 999,
+              border: `1px solid ${t.border}`,
+              background: t.bg,
+              color: t.text,
+              fontSize: "0.78rem",
+              fontWeight: 600,
+              cursor: isBusy ? "wait" : "pointer",
+              opacity: isBusy ? 0.65 : 1,
+            }}
+          >
+            {isBusy ? "..." : isActive ? "Pause" : "Enable"}
+          </button>
+        )}
       </div>
     </article>
   );

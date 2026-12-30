@@ -367,12 +367,9 @@ export default function SystemConsole({
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 8px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 14 }}>
-              <ViraMark size={22} theme={theme} />
-              <div>
-                <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>VIRA SYSTEM</div>
-                <div style={{ fontSize: "0.7rem", color: t.pink || "#10B981", fontWeight: 700 }}>● LIVE NODE · {aal}</div>
-              </div>
+            <div style={{ padding: "0 10px 14px", borderBottom: `1px solid ${t.border}`, marginBottom: 14 }}>
+              <div style={{ fontWeight: 700, fontSize: "0.78rem", color: t.muted, letterSpacing: "0.06em" }}>VIRA SYSTEM</div>
+              <div style={{ fontSize: "0.74rem", color: "#10B981", fontWeight: 700, marginTop: 4 }}>● LIVE NODE ({aal})</div>
             </div>
 
             <div style={{ display: "grid", gap: 6 }}>
@@ -387,7 +384,7 @@ export default function SystemConsole({
                     style={{
                       textAlign: "left",
                       padding: "10px 14px",
-                      borderRadius: 12,
+                      borderRadius: 10,
                       border: "none",
                       background: active ? t.goldFoil : "transparent",
                       color: active ? t.goldText : t.text,
@@ -400,25 +397,27 @@ export default function SystemConsole({
                   </button>
                 );
               })}
-              <a
-                href="/studio"
-                className="vira-hover-item"
-                style={{
-                  textAlign: "left",
-                  padding: "10px 14px",
-                  borderRadius: 12,
-                  border: `1px solid ${t.border}`,
-                  color: t.text,
-                  fontWeight: 600,
-                  fontSize: "0.86rem",
-                  textDecoration: "none",
-                  marginTop: 8,
-                }}
-              >
-                Open Studio →
-              </a>
             </div>
           </div>
+
+          <a
+            href="/studio"
+            className="vira-hover-item"
+            style={{
+              textAlign: "center",
+              padding: "10px 14px",
+              borderRadius: 999,
+              border: `1px solid ${t.border}`,
+              background: t.bg,
+              color: t.text,
+              fontWeight: 600,
+              fontSize: "0.85rem",
+              textDecoration: "none",
+              marginTop: 18,
+            }}
+          >
+            Open Studio →
+          </a>
         </aside>
 
         {/* Main System Content — flush to right edge */}
@@ -460,7 +459,7 @@ export default function SystemConsole({
             <section style={{ display: "grid", gap: "1.25rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
                 <div>
-                  <h1 style={{ margin: 0, fontSize: "1.6rem", fontWeight: 800 }}>Design Catalogue ({filteredCatalogue.length})</h1>
+                  <h1 style={{ margin: 0, fontSize: "1.65rem", fontWeight: 700 }}>Design Catalogue</h1>
                 </div>
                 <div style={{ display: "inline-flex", gap: 8, flexWrap: "wrap" }}>
                   {["all", "navbar", "loader", "button", "section"].map((fam) => {
