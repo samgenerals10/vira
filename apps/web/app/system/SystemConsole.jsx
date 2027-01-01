@@ -25,6 +25,27 @@ const LIFECYCLE_STATES = [
   "Retired",
 ];
 
+const GOOGLE_FONTS_10 = [
+  { name: "Inter", category: "Sans", icon: "Aa" },
+  { name: "Plus Jakarta Sans", category: "Product", icon: "◈" },
+  { name: "Space Grotesk", category: "Tech", icon: "◰" },
+  { name: "Outfit", category: "Modern", icon: "◎" },
+  { name: "DM Sans", category: "Minimal", icon: "▤" },
+  { name: "Playfair Display", category: "Serif", icon: "❦" },
+  { name: "Cormorant Garamond", category: "Editorial", icon: "✦" },
+  { name: "Fraunces", category: "Display", icon: "❖" },
+  { name: "JetBrains Mono", category: "Mono", icon: "</>" },
+  { name: "Syne", category: "Studio", icon: "▲" },
+];
+
+const ICON_PACKS = [
+  { id: "lucide-crisp", label: "Lucide Crisp (1.5px)", glyph: "○ ◇ □ △" },
+  { id: "geometric-minimal", label: "Geometric Minimal", glyph: "● ◆ ■ ▲" },
+  { id: "editorial-outline", label: "Editorial Fine Line", glyph: "◌ ◎ ▤ ✦" },
+  { id: "duotone-soft", label: "Soft Duotone", glyph: "◐ ◈ ◩ ❖" },
+  { id: "mono-glyphs", label: "Monospace Glyphs", glyph: "[+] [→] [✓] [★]" },
+];
+
 export default function SystemConsole({
   founderEmail,
   founderId,
@@ -109,6 +130,8 @@ export default function SystemConsole({
     notificationSound: "Champagne Chime",
     soundVolume: 70,
     fontPairing: "Editorial Serif + Sans",
+    googleFont: "Inter",
+    iconPack: "lucide-crisp",
     layoutDensity: "Comfortable",
     cornerStyle: "Sculpted (24px)",
     customDomain: "samuelmensah.com",
@@ -814,25 +837,71 @@ export default function SystemConsole({
                   </ViraButton>
                 </div>
 
-                {/* 11. Typography & Layout Density */}
-                <div style={settingCard}>
-                  <strong style={{ color: "#A88444", fontSize: "0.8rem" }}>11 · TYPOGRAPHY &amp; LAYOUT DENSITY</strong>
-                  <label style={{ fontSize: "0.82rem" }}>
-                    Font Pairing
-                    <select value={settings.fontPairing} onChange={(e) => setSettings({ ...settings, fontPairing: e.target.value })} style={inputStyle}>
-                      <option>Editorial Serif + Sans</option>
-                      <option>Swiss Geometric</option>
-                      <option>Monospace Technical</option>
-                    </select>
-                  </label>
-                  <label style={{ fontSize: "0.82rem" }}>
-                    Density &amp; Corner Style
-                    <select value={settings.cornerStyle} onChange={(e) => setSettings({ ...settings, cornerStyle: e.target.value })} style={inputStyle}>
-                      <option>Sculpted (24px)</option>
-                      <option>Sharp Architectural (6px)</option>
-                      <option>Pill Capsule (999px)</option>
-                    </select>
-                  </label>
+                {/* 11. Typography, 10 Google Fonts & Icons */}
+                <div style={{ ...settingCard, gridColumn: "1 / -1" }}>
+                  <strong style={{ color: "#111111", fontSize: "0.82rem" }}>11 · GOOGLE FONTS (10) &amp; ICON PACKS</strong>
+                  <div style={{ fontSize: "0.8rem", color: t.muted }}>
+                    Active Google Font: <strong style={{ color: t.text }}>{settings.googleFont || "Inter"}</strong>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", gap: 8 }}>
+                    {GOOGLE_FONTS_10.map((gf) => {
+                      const active = (settings.googleFont || "Inter") === gf.name;
+                      return (
+                        <button
+                          key={gf.name}
+                          type="button"
+                          onClick={() => {
+                            setSettings({ ...settings, googleFont: gf.name, fontPairing: gf.name });
+                            if (typeof document !== "undefined") {
+                              document.body.style.fontFamily = `'${gf.name}', system-ui, sans-serif`;
+                            }
+                          }}
+                          className={active ? "vira-knob-btn" : "vira-hover-item"}
+                          style={{
+                            textAlign: "left",
+                            padding: "10px 12px",
+                            borderRadius: 12,
+                            border: active ? "none" : `1px solid ${t.border}`,
+                            background: active ? t.goldFoil : t.bg,
+                            color: active ? t.goldText : t.text,
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 10,
+                          }}
+                        >
+                          <span style={{ width: 28, height: 28, borderRadius: 8, background: active ? "rgba(255,255,255,0.16)" : t.surface, display: "grid", placeItems: "center", fontSize: "0.78rem", fontWeight: 700, flexShrink: 0 }}>
+                            {gf.icon}
+                          </span>
+                          <span style={{ minWidth: 0 }}>
+                            <div style={{ fontFamily: `'${gf.name}', sans-serif`, fontWeight: 700, fontSize: "0.86rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                              {gf.name}
+                            </div>
+                            <div style={{ fontSize: "0.68rem", opacity: 0.75 }}>{gf.category}</div>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, marginTop: 6 }}>
+                    <label style={{ fontSize: "0.82rem" }}>
+                      Icon Pack
+                      <select value={settings.iconPack || "lucide-crisp"} onChange={(e) => setSettings({ ...settings, iconPack: e.target.value })} style={inputStyle}>
+                        {ICON_PACKS.map((ip) => (
+                          <option key={ip.id} value={ip.id}>{ip.label} — {ip.glyph}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label style={{ fontSize: "0.82rem" }}>
+                      Density &amp; Corner Style
+                      <select value={settings.cornerStyle} onChange={(e) => setSettings({ ...settings, cornerStyle: e.target.value })} style={inputStyle}>
+                        <option>Sculpted (24px)</option>
+                        <option>Sharp Architectural (6px)</option>
+                        <option>Pill Capsule (999px)</option>
+                      </select>
+                    </label>
+                  </div>
                 </div>
 
                 {/* 12. Custom Domain, Security Policy & Backup Export */}
